@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>בית רבקה — Brochos Bee (Grades 6–8)</title>
+  <style>
+    /* ===== 1. FAIL-SAFE HIDING & iOS DARK MODE PROTECTION ===== */
+    [hidden] { display: none !important; }
+    :root {
+      color-scheme: light;
+      --bg: #FFFBF0;
+      --card: #FFFFFF;
+      --card-soft: #FFF8E6;
+      --border: #F0E1B9;
+      --border-strong: #E4CB89;
+      --accent: #D97706;
+      --accent-bright: #F59E0B;
+      --accent-soft: #FEF3C7;
+      --text: #2D1F0E;
+      --muted: #6B573D;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 16px rgba(45, 31, 14, 0.06);
+      --shadow-lg: 0 12px 36px rgba(45, 31, 14, 0.14);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Heebo", "Arial Hebrew", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      color-scheme: light;
+      background-color: #FFFBF0 !important;
+      color: #2D1F0E !important;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea, a {
+      font-family: inherit;
+      color: #2D1F0E;
+      background-color: transparent;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: #FFFFFF;
+      color: #2D1F0E;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active { transform: scale(0.97); }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    input, select, textarea {
+      background-color: #FFFFFF !important;
+      color: #2D1F0E !important;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 15px;
+      min-height: 44px;
+      width: 100%;
+    }
+    a { color: var(--accent); text-decoration: none; }
+
+    /* ===== 2. UTILITY & LAYOUT ===== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    .heb {
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .tiny { font-size: 12px; }
+    .bold { font-weight: 700; }
+    .extrabold { font-weight: 800; }
+    .center { text-align: center; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-soft {
+      background-color: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .btn-primary {
+      background-color: var(--accent) !important;
+      color: #FFFFFF !important;
+      border-color: var(--accent) !important;
+    }
+    .btn-primary:hover { background-color: #B45309 !important; }
+    .btn-soft {
+      background-color: var(--accent-soft) !important;
+      color: #92400E !important;
+      border-color: var(--border-strong) !important;
+    }
+    .btn-success {
+      background-color: #166534 !important;
+      color: #FFFFFF !important;
+      border-color: #166534 !important;
+    }
+    .btn-danger {
+      background-color: #B91C1C !important;
+      color: #FFFFFF !important;
+      border-color: #B91C1C !important;
+    }
+    .btn-ghost {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      color: var(--muted) !important;
+    }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-16 { margin-bottom: 16px; }
+
+    /* ===== 3. BROCHO PILLS ===== */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .b-hamotzi { color: #92400E; background-color: #FEF3C7; border-color: #F59E0B; }
+    .b-mezonos { color: #854D0E; background-color: #FEF9C3; border-color: #EAB308; }
+    .b-haetz   { color: #166534; background-color: #DCFCE7; border-color: #4ADE80; }
+    .b-haadama { color: #9A3412; background-color: #FFEDD5; border-color: #FB923C; }
+    .b-shehakol{ color: #075985; background-color: #E0F2FE; border-color: #38BDF8; }
+    .b-dual    { color: #6B21A8; background-color: #F3E8FF; border-color: #C084FC; }
+    .pill-page {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: #F5EFE0;
+      color: #6B573D;
+      border: 1px solid var(--border);
+    }
+    .pill-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background-color: #F9FAFB;
+      color: #4B5563;
+    }
+    .st-mastered { background-color: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .st-learning { background-color: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+    .st-review   { background-color: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+
+    /* ===== 4. STICKY HEADER & TABS ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 251, 240, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 16px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .bsd-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400E;
+      background-color: #FEF3C7;
+      border: 1px solid var(--border-strong);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .student-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #FFFFFF !important;
+      border: 1.5px solid var(--border-strong) !important;
+      border-radius: 999px;
+      padding: 5px 12px;
+      min-height: 40px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text) !important;
+    }
+    /* ===== 4B. FIXED LOWER EMOJI DOCK ===== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background-color: rgba(255, 251, 240, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid #F2DFB6;
+      box-shadow: 0 -6px 24px rgba(45, 31, 14, 0.08);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+    .bottom-dock-inner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      min-height: 54px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      border: 1px solid transparent !important;
+      background-color: transparent !important;
+      color: var(--muted) !important;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .dock-btn .dock-icon {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+    .dock-btn .dock-label {
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .dock-btn .label-long { display: none; }
+    .dock-btn .label-short { display: inline; }
+    @media (min-width: 520px) {
+      .bottom-dock {
+        bottom: 12px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 680px;
+        border: 1px solid #F2DFB6;
+        border-radius: 22px;
+        padding: 6px 8px;
+        box-shadow: 0 10px 30px rgba(45, 31, 14, 0.12);
+      }
+      .dock-btn {
+        font-size: 11.5px;
+        min-height: 56px;
+        padding: 6px 6px;
+      }
+      .dock-btn .label-long { display: inline; }
+      .dock-btn .label-short { display: none; }
+    }
+    .dock-btn.active {
+      background-color: #FEF0C7 !important;
+      color: #B45309 !important;
+      border-color: #F2DFB6 !important;
+    }
+    /* ===== 5. HERO, PROGRESS BARS, COUNTDOWN ===== */
+    .hero {
+      background: linear-gradient(135deg, #FFF8E1 0%, #FFFFFF 65%, #FEF3C7 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .hero-grid {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+      }
+    }
+    .hero h1 {
+      margin: 4px 0;
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: #F3E9D2;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F59E0B, #D97706);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .progress-fill-green {
+      background: linear-gradient(90deg, #22C55E, #166534);
+    }
+    .milestone-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .milestone-card.next {
+      border: 2px solid var(--accent);
+      background-color: #FFFDF5;
+    }
+    .milestone-days {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    /* ===== 6. FILTER CHIPS ===== */
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background-color: #FFFFFF !important;
+      color: var(--muted) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .chip.active {
+      background-color: #2D1F0E !important;
+      color: #FFFFFF !important;
+      border-color: #2D1F0E !important;
+    }
+
+    /* ===== 7. 3D FLASHCARD ===== */
+    .fc-scene {
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      width: 100%;
+      max-width: 560px;
+      margin: 14px auto;
+      height: 290px;
+    }
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      border: 2px solid var(--border-strong);
+      background-color: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%);
+    }
+    .fc-food {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 10px 0;
+      line-height: 1.25;
+    }
+    .fc-brocho {
+      font-size: 28px;
+      padding: 8px 20px;
+    }
+
+    /* ===== 8. QUIZ & GAMES ===== */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .quiz-options { grid-template-columns: repeat(2, 1fr); }
+    }
+    .quiz-opt {
+      min-height: 56px;
+      font-size: 17px;
+      border: 2px solid var(--border);
+      background-color: #FFFFFF !important;
+      color: var(--text) !important;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+    .quiz-opt.correct {
+      background-color: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #166534 !important;
+    }
+    .quiz-opt.wrong {
+      background-color: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #991B1B !important;
+    }
+    .hive-bins {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .hive-bins { grid-template-columns: repeat(3, 1fr); }
+    }
+    .hive-bin {
+      min-height: 68px;
+      border-radius: 16px;
+      border: 2px dashed var(--border-strong);
+      background-color: #FFFFFF !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .hive-bin.drag-over {
+      border-style: solid;
+      border-color: var(--accent);
+      background-color: #FEF3C7 !important;
+      transform: scale(1.03);
+    }
+    .active-sort-card {
+      background: linear-gradient(135deg, #FFFDF5 0%, #FEF3C7 100%);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      cursor: grab;
+      user-select: none;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .shake { animation: shakeX 0.3s ease; }
+
+    /* ===== 9. BOOKLET TABLE ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: #FFFFFF;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #F3E9D2;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #FFF8E6;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background-color: #FFFDF5; }
+    tr.crossref-row { background-color: #FAF5E8; font-style: italic; }
+
+    /* ===== 10. MODALS & TOAST ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(45, 31, 14, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background-color: #FFFFFF;
+      color: #2D1F0E;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-wide { max-width: 620px; }
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .avatar-btn {
+      font-size: 22px;
+      min-height: 46px;
+      padding: 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: #FFFDF5 !important;
+    }
+    .avatar-btn.active {
+      border-color: var(--accent) !important;
+      background-color: #FEF3C7 !important;
+    }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 50px; }
+    .pw-eye {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-height: 36px;
+      width: 40px;
+      padding: 0;
+      border: none;
+      background: transparent !important;
+      font-size: 16px;
+    }
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background-color: #2D1F0E;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .app-footer {
+      text-align: center;
+      padding: 18px 16px calc(104px + env(safe-area-inset-bottom));
+      font-size: 12px;
+      color: #8C785B;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 110;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" hidden></canvas>
+
+  <!-- ===== STICKY HEADER ===== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="between">
+        <div class="row" style="gap: 8px; flex-wrap: nowrap;">
+          <span style="font-size: 26px; line-height: 1;" aria-hidden="true">🐝</span>
+          <div>
+            <div class="brand-title"><span class="heb">בית רבקה</span> · Brochos Bee</div>
+            <div class="brand-sub"><span class="heb">אדמה לעליון</span> · Grades 6–8</div>
+          </div>
+        </div>
+        <div class="row" style="gap: 6px; flex-wrap: nowrap;">
+          <span class="bsd-badge heb">בס"ד</span>
+          <button id="btn-open-profile" type="button" class="student-pill" aria-label="Open Student Profile">
+            <span id="hdr-avatar">🐝</span>
+            <span id="hdr-name">Student</span>
+            <span id="hdr-xp" class="tiny muted">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== HOME VIEW (ONLY VISIBLE VIEW ON INITIAL LOAD) ===== -->
+    <section id="view-home" aria-label="Home">
+      <div class="hero">
+        <div class="hero-grid">
+          <div style="flex: 1;">
+            <div class="row" style="justify-content: inherit; margin-bottom: 4px;">
+              <span class="bsd-badge heb">אדמה לעליון</span>
+              <span class="tiny bold muted" id="home-greeting">Welcome back!</span>
+            </div>
+            <h1>Study Smart &amp; Earn Your Wings</h1>
+            <p class="muted small" style="margin: 6px 0 12px;">
+              Master all <strong>203 testable foods</strong> (+ 2 booklet cross-references) with flashcards, calm quizzes, Sort the Hive, and Bee Stage practice.
+            </p>
+            <div class="row" style="justify-content: inherit;">
+              <button type="button" class="btn-primary" data-go="flashcards">Study Flashcards</button>
+              <button type="button" class="btn-soft" id="home-quick-quiz">Take a 10-Q Quiz</button>
+              <button type="button" id="home-practice-missed">Practice Missed</button>
+            </div>
+          </div>
+          <!-- Inline SVG Header Emblem: Bee over wheat, grapes, challah, pomegranate -->
+          <svg width="200" height="120" viewBox="0 0 220 130" aria-label="Honeybee over wheat, grapes, challah, and pomegranate" style="flex-shrink: 0;">
+            <!-- Wheat stalks -->
+            <path d="M22 108 Q50 58 84 36" stroke="#D97706" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="44" cy="76" rx="7" ry="3.5" transform="rotate(-48 44 76)" fill="#F59E0B"/>
+            <ellipse cx="56" cy="64" rx="7" ry="3.5" transform="rotate(-46 56 64)" fill="#FBBF24"/>
+            <ellipse cx="68" cy="52" rx="6.5" ry="3.2" transform="rotate(-44 68 52)" fill="#F59E0B"/>
+            <path d="M198 108 Q170 58 136 36" stroke="#D97706" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="176" cy="76" rx="7" ry="3.5" transform="rotate(48 176 76)" fill="#F59E0B"/>
+            <ellipse cx="164" cy="64" rx="7" ry="3.5" transform="rotate(46 164 64)" fill="#FBBF24"/>
+            <ellipse cx="152" cy="52" rx="6.5" ry="3.2" transform="rotate(44 152 52)" fill="#F59E0B"/>
+            <!-- Grapes cluster -->
+            <circle cx="42" cy="96" r="8" fill="#7E22CE"/>
+            <circle cx="55" cy="96" r="8" fill="#9333EA"/>
+            <circle cx="48" cy="106" r="8" fill="#6B21A8"/>
+            <circle cx="36" cy="106" r="7" fill="#9333EA"/>
+            <path d="M46 88 Q42 78 52 76" stroke="#166534" stroke-width="2.5" fill="none"/>
+            <!-- Braided Challah -->
+            <ellipse cx="110" cy="102" rx="44" ry="18" fill="#D97706"/>
+            <ellipse cx="88" cy="99" rx="14" ry="11" transform="rotate(-18 88 99)" fill="#F59E0B"/>
+            <ellipse cx="110" cy="96" rx="15" ry="12" fill="#FBBF24"/>
+            <ellipse cx="132" cy="99" rx="14" ry="11" transform="rotate(18 132 99)" fill="#F59E0B"/>
+            <circle cx="104" cy="90" r="1.4" fill="#FFFBF0"/>
+            <circle cx="115" cy="92" r="1.4" fill="#FFFBF0"/>
+            <circle cx="110" cy="98" r="1.4" fill="#FFFBF0"/>
+            <!-- Pomegranate -->
+            <circle cx="174" cy="99" r="16" fill="#BE123C"/>
+            <path d="M168 84 L171 78 L174 83 L177 78 L180 84 Z" fill="#9F1239"/>
+            <circle cx="170" cy="95" r="2.2" fill="#FDA4AF" opacity="0.7"/>
+            <circle cx="178" cy="100" r="1.8" fill="#FDA4AF" opacity="0.7"/>
+            <!-- Honeybee -->
+            <g transform="translate(110, 42)">
+              <ellipse cx="-14" cy="-14" rx="15" ry="8" transform="rotate(-24 -14 -14)" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.5" opacity="0.9"/>
+              <ellipse cx="14" cy="-14" rx="15" ry="8" transform="rotate(24 14 -14)" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.5" opacity="0.9"/>
+              <ellipse cx="0" cy="0" rx="18" ry="11" fill="#FBBF24" stroke="#2D1F0E" stroke-width="2"/>
+              <path d="M-7 -10 Q-5 0 -7 10" stroke="#2D1F0E" stroke-width="3.5" fill="none"/>
+              <path d="M3 -11 Q5 0 3 11" stroke="#2D1F0E" stroke-width="3.5" fill="none"/>
+              <circle cx="-12" cy="-2" r="2" fill="#2D1F0E"/>
+              <path d="M-16 -6 Q-22 -14 -26 -11" stroke="#2D1F0E" stroke-width="1.5" fill="none"/>
+              <path d="M-13 -9 Q-16 -17 -19 -15" stroke="#2D1F0E" stroke-width="1.5" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Milestone Countdowns -->
+      <div class="grid grid-3 mt-16" id="milestone-grid"></div>
+
+      <!-- Daily Goal, Rank & Mastery -->
+      <div class="grid grid-2 mt-16">
+        <div class="card">
+          <div class="between mb-8">
+            <span class="bold">Your Bee Rank</span>
+            <span class="pill b-hamotzi" id="home-rank-badge">🥚 Egg</span>
+          </div>
+          <div class="between small muted mb-8">
+            <span>Honey Drops: <strong id="home-xp" style="color:var(--text);">0</strong></span>
+            <span id="home-next-rank">100 to Worker Bee</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="home-rank-bar" style="width: 0%;"></div>
+          </div>
+          <div class="between small mt-12">
+            <span>Daily Goal: <strong id="home-daily-text">0 / 15</strong></span>
+            <span>Streak: <strong id="home-streak">0 days</strong> 🔥</span>
+          </div>
+          <div class="progress-track mt-8">
+            <div class="progress-fill progress-fill-green" id="home-daily-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="between mb-8">
+            <span class="bold">Overall Mastery</span>
+            <span class="small bold" style="color:#166534;" id="home-mastered-pct">0%</span>
+          </div>
+          <div class="progress-track mb-12">
+            <div class="progress-fill progress-fill-green" id="home-mastery-bar" style="width: 0%;"></div>
+          </div>
+          <div class="grid grid-4 center">
+            <div class="card-soft" style="padding:8px;">
+              <div class="stat-num" style="font-size:18px; color:#166534;" id="stat-mastered">0</div>
+              <div class="tiny muted">Mastered</div>
+            </div>
+            <div class="card-soft" style="padding:8px;">
+              <div class="stat-num" style="font-size:18px; color:#92400E;" id="stat-learning">0</div>
+              <div class="tiny muted">Learning</div>
+            </div>
+            <div class="card-soft" style="padding:8px;">
+              <div class="stat-num" style="font-size:18px; color:#991B1B;" id="stat-review">0</div>
+              <div class="tiny muted">Review</div>
+            </div>
+            <div class="card-soft" style="padding:8px;">
+              <div class="stat-num" style="font-size:18px;" id="stat-unseen">203</div>
+              <div class="tiny muted">Unseen</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Showdown Mini-card + Quick Games -->
+      <div class="grid grid-2 mt-16">
+        <div class="card">
+          <div class="between mb-8">
+            <span class="bold">Grade 6 vs 7 vs 8 Showdown</span>
+            <button type="button" class="btn-sm btn-soft" data-go="leaderboard">View Board</button>
+          </div>
+          <div id="home-showdown"></div>
+        </div>
+
+        <div class="card">
+          <div class="bold mb-8">Jump Into a Study Mode</div>
+          <div class="grid grid-2">
+            <button type="button" class="btn-soft" id="home-go-hive">🍯 Sort the Hive</button>
+            <button type="button" class="btn-soft" id="home-go-stage">🎤 Bee Stage</button>
+            <button type="button" data-go="booklet">📖 Study Booklet</button>
+            <button type="button" id="home-go-tricky">⚡ Tricky Pairs</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FLASHCARDS VIEW ===== -->
+    <section id="view-flashcards" aria-label="Flashcards" hidden>
+      <div class="card">
+        <div class="between mb-8">
+          <h2 style="margin:0; font-size:20px;">3D Flashcards</h2>
+          <span class="small bold muted" id="fc-counter">1 / 203</span>
+        </div>
+        <div class="chip-row" id="fc-filter-chips">
+          <button type="button" class="chip active" data-fc-filter="all">All (203)</button>
+          <button type="button" class="chip" data-fc-filter="unseen">Unseen</button>
+          <button type="button" class="chip" data-fc-filter="learning">Learning</button>
+          <button type="button" class="chip" data-fc-filter="review">Needs Review</button>
+          <button type="button" class="chip" data-fc-filter="mastered">Mastered</button>
+          <button type="button" class="chip" data-fc-filter="dual">Tricky / Dual</button>
+        </div>
+        <div class="row mt-8">
+          <select id="fc-brocho-filter" style="flex:1; min-width:160px;">
+            <option value="all">All Brochos</option>
+            <option value="hamotzi">המוציא (Hamotzi)</option>
+            <option value="mezonos">מזונות (Mezonos)</option>
+            <option value="haetz">העץ (Ha'etz)</option>
+            <option value="haadama">האדמה (Ha'adama)</option>
+            <option value="shehakol">שהכל (Shehakol)</option>
+            <option value="dual">Dual / Two Brochos</option>
+          </select>
+          <button type="button" id="fc-shuffle" class="btn-soft">Shuffle</button>
+        </div>
+      </div>
+
+      <div id="fc-empty" class="card center mt-16" hidden>
+        <p class="bold">No foods match this filter yet.</p>
+        <button type="button" class="btn-primary" id="fc-reset-filter">Show All 203 Foods</button>
+      </div>
+
+      <div id="fc-stage">
+        <div class="fc-scene">
+          <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="Flip flashcard">
+            <div class="fc-face fc-front">
+              <div class="row" style="justify-content:center; margin-bottom:6px;">
+                <span class="pill-page" id="fc-page">p.2</span>
+                <span class="pill-status" id="fc-status">Unseen</span>
+              </div>
+              <div class="fc-food" id="fc-food-name">Food Name</div>
+              <div class="tiny muted">Tap card (or press Space) to reveal brocho</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="tiny bold muted" id="fc-back-food">Food Name</div>
+              <div class="mt-12 mb-12">
+                <span class="pill fc-brocho heb" id="fc-brocho-pill">שהכל</span>
+              </div>
+              <div class="small muted" id="fc-note" style="max-width:400px;"></div>
+              <div class="tiny muted mt-12">Booklet <span id="fc-back-page">p.2</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:center;">
+          <button type="button" id="fc-prev">← Prev</button>
+          <button type="button" id="fc-still-learning" class="btn-soft">Still Learning</button>
+          <button type="button" id="fc-got-it" class="btn-success">Got It! ✓</button>
+          <button type="button" id="fc-next">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ ARENA VIEW ===== -->
+    <section id="view-quiz" aria-label="Quiz Arena" hidden>
+      <div id="quiz-setup" class="card">
+        <h2 style="margin:0 0 6px; font-size:20px;">Quiz Arena</h2>
+        <p class="small muted" style="margin:0 0 14px;">Calm studying is the default—turn the timer on only if you want a challenge.</p>
+        <div class="grid grid-2">
+          <div>
+            <label class="tiny bold muted" for="quiz-count">Round Size</label>
+            <select id="quiz-count" class="mt-8">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="20">20 Questions</option>
+              <option value="all">All 203 Foods</option>
+              <option value="missed">Missed Foods Only</option>
+            </select>
+          </div>
+          <div>
+            <label class="tiny bold muted" for="quiz-brocho">Brocho Filter</label>
+            <select id="quiz-brocho" class="mt-8">
+              <option value="all">All Brochos</option>
+              <option value="hamotzi">המוציא</option>
+              <option value="mezonos">מזונות</option>
+              <option value="haetz">העץ</option>
+              <option value="haadama">האדמה</option>
+              <option value="shehakol">שהכל</option>
+              <option value="dual">Dual / Two Brochos</option>
+            </select>
+          </div>
+        </div>
+        <label class="row mt-16" style="cursor:pointer;">
+          <input type="checkbox" id="quiz-timer-toggle" style="width:20px; min-height:20px;" />
+          <span class="small bold">Enable Speed Timer (15s per question)</span>
+        </label>
+        <div class="mt-16">
+          <button type="button" class="btn-primary" id="quiz-start-btn" style="width:100%;">Start Quiz</button>
+        </div>
+      </div>
+
+      <div id="quiz-play" class="card" hidden>
+        <div class="between mb-8">
+          <span class="small bold muted" id="quiz-progress">Question 1 / 10</span>
+          <div class="row" style="gap:8px;">
+            <span class="pill b-hamotzi tiny" id="quiz-timer-badge" hidden>15s</span>
+            <span class="small bold" id="quiz-score">Score: 0</span>
+            <span class="small bold" style="color:var(--accent);" id="quiz-streak">🔥 0</span>
+          </div>
+        </div>
+        <div class="progress-track mb-16">
+          <div class="progress-fill" id="quiz-bar" style="width:0%;"></div>
+        </div>
+        <div class="card-soft center mb-16">
+          <span class="pill-page" id="quiz-page">p.2</span>
+          <div class="fc-food" id="quiz-food" style="margin:10px 0 4px;">Food</div>
+          <div class="tiny muted">Which brocho do we make?</div>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div id="quiz-feedback" class="card-soft mt-12 center" hidden></div>
+        <div class="row mt-12" style="justify-content:space-between;">
+          <button type="button" class="btn-ghost" id="quiz-quit-btn">Quit</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" hidden>Next Question →</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="card center" hidden>
+        <div style="font-size:42px;" id="quiz-sum-emoji">🎉</div>
+        <h2 style="margin:6px 0;" id="quiz-sum-title">Round Complete!</h2>
+        <p class="muted" id="quiz-sum-stats"></p>
+        <div class="row mt-16" style="justify-content:center;">
+          <button type="button" class="btn-primary" id="quiz-retry-missed" hidden>Retry Missed Foods</button>
+          <button type="button" class="btn-soft" id="quiz-play-again">New Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GAMES HUB VIEW ===== -->
+    <section id="view-games" aria-label="Games" hidden>
+      <div class="row mb-12">
+        <button type="button" class="chip active" id="subtab-hive">🍯 Sort the Hive</button>
+        <button type="button" class="chip" id="subtab-stage">🎤 Bee Stage Simulator</button>
+      </div>
+
+      <!-- Sort the Hive -->
+      <div id="game-hive" class="card">
+        <div class="between mb-8">
+          <div>
+            <h2 style="margin:0; font-size:20px;">Sort the Hive</h2>
+            <p class="tiny muted" style="margin:2px 0 0;">Tap a hive bin below (or drag on desktop, or press keys 1–6).</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            <span class="small bold" id="hive-score">0 / 12</span>
+            <span class="small bold" style="color:var(--accent);" id="hive-streak">🔥 0</span>
+          </div>
+        </div>
+
+        <div id="hive-play">
+          <div class="active-sort-card mb-12" id="hive-active-card" draggable="true">
+            <div class="tiny bold muted mb-8">SORT THIS FOOD</div>
+            <div class="fc-food" id="hive-food-name" style="margin:4px 0;">Food</div>
+            <div class="tiny muted" id="hive-next-preview">Next: —</div>
+          </div>
+          <div class="hive-bins" id="hive-bins">
+            <button type="button" class="hive-bin" data-bin="hamotzi"><span class="heb">המוציא</span><span class="tiny muted">1 · Hamotzi</span></button>
+            <button type="button" class="hive-bin" data-bin="mezonos"><span class="heb">מזונות</span><span class="tiny muted">2 · Mezonos</span></button>
+            <button type="button" class="hive-bin" data-bin="haetz"><span class="heb">העץ</span><span class="tiny muted">3 · Ha'etz</span></button>
+            <button type="button" class="hive-bin" data-bin="haadama"><span class="heb">האדמה</span><span class="tiny muted">4 · Ha'adama</span></button>
+            <button type="button" class="hive-bin" data-bin="shehakol"><span class="heb">שהכל</span><span class="tiny muted">5 · Shehakol</span></button>
+            <button type="button" class="hive-bin" data-bin="dual"><span class="heb">שתי ברכות</span><span class="tiny muted">6 · Dual</span></button>
+          </div>
+          <div id="hive-feedback" class="card-soft center mt-12" hidden></div>
+        </div>
+
+        <div id="hive-summary" class="center" hidden>
+          <div style="font-size:40px;">🍯</div>
+          <h3 style="margin:6px 0;">Hive Sorted!</h3>
+          <p class="muted" id="hive-sum-text"></p>
+          <button type="button" class="btn-primary" id="hive-restart">Play Again</button>
+        </div>
+      </div>
+
+      <!-- Bee Stage Simulator -->
+      <div id="game-stage" class="card center" hidden>
+        <div class="between mb-12">
+          <h2 style="margin:0; font-size:20px;">Bee Stage Simulator</h2>
+          <button type="button" class="btn-sm btn-soft" id="stage-sound-toggle">🔊 Sound: On</button>
+        </div>
+        <div class="card-soft mb-12" style="padding:26px 16px;">
+          <div class="tiny bold muted">ON THE STAGE</div>
+          <div class="fc-food" id="stage-food" style="font-size:28px; margin:12px 0;">Food</div>
+          <div class="row" style="justify-content:center;">
+            <button type="button" class="btn-sm" id="stage-read-btn">🗣️ Read Aloud</button>
+            <button type="button" class="btn-sm" id="stage-hint-btn">💡 Show Hint</button>
+          </div>
+          <div id="stage-hint" class="small muted mt-8" hidden></div>
+        </div>
+        <div class="quiz-options" id="stage-options"></div>
+        <div id="stage-result" class="card-soft mt-12" hidden></div>
+        <div class="row mt-12" style="justify-content:center;">
+          <button type="button" id="stage-reveal-btn">Reveal Answer</button>
+          <button type="button" class="btn-primary" id="stage-next-btn">Next Food →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDY BOOKLET VIEW ===== -->
+    <section id="view-booklet" aria-label="Study Booklet" hidden>
+      <div class="row mb-12">
+        <button type="button" class="chip active" id="bk-tab-all">All Foods (203 + 2 Cross-Refs)</button>
+        <button type="button" class="chip" id="bk-tab-tricky">Tricky Pairs &amp; Special Rules</button>
+      </div>
+
+      <div id="bk-panel-all">
+        <div class="card mb-12">
+          <div class="grid grid-2">
+            <input type="search" id="bk-search" placeholder="Search food, brocho, or note..." aria-label="Search foods" />
+            <div class="row">
+              <select id="bk-brocho" style="flex:1;">
+                <option value="all">All Brochos</option>
+                <option value="hamotzi">המוציא</option>
+                <option value="mezonos">מזונות</option>
+                <option value="haetz">העץ</option>
+                <option value="haadama">האדמה</option>
+                <option value="shehakol">שהכל</option>
+                <option value="dual">Dual</option>
+              </select>
+              <select id="bk-page" style="flex:1;">
+                <option value="all">All Pages</option>
+                <option value="2">Page 2</option>
+                <option value="3">Page 3</option>
+                <option value="4">Page 4</option>
+                <option value="5">Page 5</option>
+                <option value="6">Page 6</option>
+                <option value="7">Page 7</option>
+                <option value="8">Page 8</option>
+                <option value="9">Page 9</option>
+                <option value="10">Page 10</option>
+                <option value="11">Page 11</option>
+              </select>
+            </div>
+          </div>
+          <div class="row mt-8">
+            <select id="bk-status" style="flex:1;">
+              <option value="all">All Statuses</option>
+              <option value="unseen">Unseen</option>
+              <option value="learning">Learning</option>
+              <option value="review">Needs Review</option>
+              <option value="mastered">Mastered</option>
+            </select>
+            <select id="bk-sort" style="flex:1;">
+              <option value="page">Sort: Booklet Page</option>
+              <option value="az">Sort: A–Z</option>
+              <option value="brocho">Sort: Brocho</option>
+              <option value="missed">Sort: Most Missed</option>
+            </select>
+          </div>
+          <div class="tiny muted mt-8" id="bk-count">Showing 203 testable foods (+ 2 cross-references = 205 booklet entries)</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Food</th>
+                <th>Brocho</th>
+                <th>Page</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bk-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="bk-panel-tricky" hidden>
+        <div class="grid grid-2" id="tricky-cards"></div>
+      </div>
+    </section>
+
+    <!-- ===== LEADERBOARD VIEW ===== -->
+    <section id="view-leaderboard" aria-label="Leaderboard" hidden>
+      <div class="card mb-12">
+        <div class="between mb-8">
+          <h2 style="margin:0; font-size:20px;">Grade 6 vs 7 vs 8 Showdown</h2>
+          <span class="tiny muted" id="lb-mode-label">Local Browser Preview</span>
+        </div>
+        <div id="lb-showdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="between mb-12">
+          <h3 style="margin:0;">Student Leaderboard</h3>
+          <div class="chip-row" id="lb-grade-chips">
+            <button type="button" class="chip active" data-lb-grade="all">All Grades</button>
+            <button type="button" class="chip" data-lb-grade="6">6th</button>
+            <button type="button" class="chip" data-lb-grade="7">7th</button>
+            <button type="button" class="chip" data-lb-grade="8">8th</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:440px;">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student</th>
+                <th>Grade</th>
+                <th>Honey Drops</th>
+                <th>Mastered</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HIDDEN ADMIN VIEW (hidden by default!) ===== -->
+    <section id="view-admin" aria-label="Admin" hidden>
+      <div class="card mb-12">
+        <div class="between">
+          <div>
+            <h2 style="margin:0; font-size:20px;">Admin Dashboard</h2>
+            <div class="tiny muted" id="admin-source-label">Local &amp; Cloud Student Overview</div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn-sm btn-soft" id="admin-export-csv">Export CSV</button>
+            <button type="button" class="btn-sm" id="admin-open-settings">Settings</button>
+            <button type="button" class="btn-sm btn-danger" id="admin-lock-exit">Lock &amp; Exit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-4 mb-12" id="admin-kpis"></div>
+
+      <div class="card mb-12">
+        <div class="between mb-8">
+          <span class="bold">Top Missed Foods Heatmap</span>
+          <div class="chip-row" id="admin-grade-chips">
+            <button type="button" class="chip active" data-ag="all">All Grades</button>
+            <button type="button" class="chip" data-ag="6">6th</button>
+            <button type="button" class="chip" data-ag="7">7th</button>
+            <button type="button" class="chip" data-ag="8">8th</button>
+          </div>
+        </div>
+        <div class="grid grid-3" id="admin-heatmap"></div>
+      </div>
+
+      <div class="card">
+        <div class="between mb-12">
+          <span class="bold">Students</span>
+          <input type="search" id="admin-search" placeholder="Search student name..." style="max-width:260px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Honey Drops</th>
+                <th>Mastered</th>
+                <th>Quiz Accuracy</th>
+                <th>Last Active</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer (ONLY hidden 5-tap trigger, zero hints) -->
+  <footer class="app-footer">
+    <span class="heb">בית רבקה</span> · <span class="heb">אדמה לעליון</span> · <span id="version-trigger" style="user-select:none;">v2.2</span>
+  </footer>
+
+  <!-- ===== FIXED LOWER EMOJI DOCK (NO Admin button here) ===== -->
+  <nav id="bottom-dock" class="bottom-dock" role="tablist" aria-label="Main navigation">
+    <div class="bottom-dock-inner">
+      <button type="button" class="dock-btn active" data-view="home" role="tab" aria-selected="true" aria-label="Home">
+        <span class="dock-icon" aria-hidden="true">🏠</span>
+        <span class="dock-label">Home</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="flashcards" role="tab" aria-selected="false" aria-label="Flashcards">
+        <span class="dock-icon" aria-hidden="true">🃏</span>
+        <span class="dock-label"><span class="label-short">Cards</span><span class="label-long">Flashcards</span></span>
+      </button>
+      <button type="button" class="dock-btn" data-view="quiz" role="tab" aria-selected="false" aria-label="Quiz">
+        <span class="dock-icon" aria-hidden="true">⚡</span>
+        <span class="dock-label">Quiz</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="games" role="tab" aria-selected="false" aria-label="Games">
+        <span class="dock-icon" aria-hidden="true">🎮</span>
+        <span class="dock-label">Games</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="booklet" role="tab" aria-selected="false" aria-label="Booklet">
+        <span class="dock-icon" aria-hidden="true">📖</span>
+        <span class="dock-label">Booklet</span>
+      </button>
+      <button type="button" class="dock-btn" data-view="leaderboard" role="tab" aria-selected="false" aria-label="Leaderboard">
+        <span class="dock-icon" aria-hidden="true">🏆</span>
+        <span class="dock-label"><span class="label-short">Ranks</span><span class="label-long">Leaderboard</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MODALS (ALL HAVE NATIVE HTML hidden ATTRIBUTE) ===== -->
+  <!-- Welcome Modal -->
+  <div id="modal-welcome" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-box">
+      <div class="center mb-12">
+        <div style="font-size:38px;">🐝</div>
+        <h2 style="margin:4px 0;">Welcome to Brochos Bee!</h2>
+        <p class="small muted" style="margin:0;">Pick a nickname, grade, and avatar to start earning Honey Drops.</p>
+      </div>
+      <div class="mb-12">
+        <label class="tiny bold muted" for="wel-name">Nickname</label>
+        <input id="wel-name" type="text" placeholder="e.g. Chaya M." maxlength="24" class="mt-8" />
+      </div>
+      <div class="mb-12">
+        <label class="tiny bold muted" for="wel-grade">Grade</label>
+        <select id="wel-grade" class="mt-8">
+          <option value="6">6th Grade</option>
+          <option value="7">7th Grade</option>
+          <option value="8">8th Grade</option>
+        </select>
+      </div>
+      <div class="mb-16">
+        <div class="tiny bold muted mb-8">Choose Avatar</div>
+        <div class="avatar-grid" id="wel-avatars"></div>
+      </div>
+      <button type="button" class="btn-primary" id="wel-save" style="width:100%;">Start Studying</button>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="modal-profile" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-box">
+      <div class="between mb-12">
+        <h3 style="margin:0;">Student Profile</h3>
+        <button type="button" class="btn-sm btn-ghost" data-close="modal-profile" aria-label="Close">×</button>
+      </div>
+      <div class="card-soft row mb-12" style="gap:8px;">
+        <span id="sync-dot" style="width:10px; height:10px; border-radius:50%; background-color:#D97706; display:inline-block;"></span>
+        <span class="small bold" id="sync-label">Local Browser Mode</span>
+      </div>
+      <div class="mb-12">
+        <label class="tiny bold muted" for="prof-name">Nickname</label>
+        <input id="prof-name" type="text" maxlength="24" class="mt-8" />
+      </div>
+      <div class="mb-12">
+        <label class="tiny bold muted" for="prof-grade">Grade</label>
+        <select id="prof-grade" class="mt-8">
+          <option value="6">6th Grade</option>
+          <option value="7">7th Grade</option>
+          <option value="8">8th Grade</option>
+        </select>
+      </div>
+      <div class="mb-12">
+        <div class="tiny bold muted mb-8">Avatar</div>
+        <div class="avatar-grid" id="prof-avatars"></div>
+      </div>
+      <div class="row mt-16" style="justify-content:space-between;">
+        <button type="button" class="btn-sm btn-danger" id="prof-reset-btn">Reset My Progress</button>
+        <button type="button" class="btn-primary" id="prof-save-btn">Save &amp; Close</button>
+      </div>
+      <div id="prof-reset-confirm" class="card-soft mt-12 center" hidden>
+        <p class="small bold" style="margin:0 0 8px;">Reset all XP, mastery, and streaks on this device?</p>
+        <div class="row" style="justify-content:center;">
+          <button type="button" class="btn-sm" id="prof-reset-cancel">Cancel</button>
+          <button type="button" class="btn-sm btn-danger" id="prof-reset-yes">Yes, Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Passcode Modal (hidden by default, ZERO passcode hints) -->
+  <div id="modal-admin-passcode" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-box">
+      <div class="between mb-12">
+        <h3 style="margin:0;">Enter Passcode</h3>
+        <button type="button" class="btn-sm btn-ghost" data-close="modal-admin-passcode" aria-label="Close">×</button>
+      </div>
+      <div class="pw-wrap mb-12">
+        <input id="admin-pw-input" type="password" placeholder="Passcode" autocomplete="off" />
+        <button type="button" class="pw-eye" id="admin-pw-eye" aria-label="Toggle visibility">👁️</button>
+      </div>
+      <div id="admin-pw-error" class="small" style="color:#B91C1C; margin-bottom:10px;" hidden>Incorrect passcode. Please try again.</div>
+      <button type="button" class="btn-primary" id="admin-pw-submit" style="width:100%;">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Admin Settings Modal -->
+  <div id="modal-admin-settings" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-box">
+      <div class="between mb-12">
+        <h3 style="margin:0;">Admin Settings</h3>
+        <button type="button" class="btn-sm btn-ghost" data-close="modal-admin-settings" aria-label="Close">×</button>
+      </div>
+      <label class="tiny bold muted" for="admin-new-pw">New Passcode (SHA-256 synced)</label>
+      <div class="pw-wrap mt-8 mb-12">
+        <input id="admin-new-pw" type="password" placeholder="Enter new passcode (min 4 chars)" autocomplete="off" />
+        <button type="button" class="pw-eye" id="admin-new-pw-eye" aria-label="Toggle visibility">👁️</button>
+      </div>
+      <div id="admin-settings-msg" class="small mb-12" hidden></div>
+      <button type="button" class="btn-primary" id="admin-save-pw" style="width:100%;">Save Passcode</button>
+    </div>
+  </div>
+
+  <!-- Student Detail Modal -->
+  <div id="modal-student-detail" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-box modal-wide">
+      <div class="between mb-12">
+        <h3 style="margin:0;" id="sd-title">Student Details</h3>
+        <button type="button" class="btn-sm btn-ghost" data-close="modal-student-detail" aria-label="Close">×</button>
+      </div>
+      <div id="sd-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    /* =====================================================================
+       1. COMPLETE VERBATIM DATASET — 203 TESTABLE FOODS + 2 CROSS-REFERENCES
+       ===================================================================== */
+    const FOODS = [
+      // Page 2 (20 foods)
+      { id: 1, name: "Ades soup (lentil soup)", brocho: "האדמה", category: "haadama", page: 2 },
+      { id: 2, name: "Ale", brocho: "שהכל", category: "shehakol", page: 2 },
+      { id: 3, name: "American cheese", brocho: "שהכל", category: "shehakol", page: 2 },
+      { id: 4, name: "Anchovies (type of fish)", brocho: "שהכל", category: "shehakol", page: 2 },
+      { id: 5, name: "Apple fritters (with thick batter coating)", brocho: "מזונות", category: "mezonos", page: 2 },
+      { id: 6, name: "Apple pie", brocho: "מזונות", category: "mezonos", page: 2 },
+      { id: 7, name: "Apple sticks (snack)", brocho: "העץ", category: "haetz", page: 2 },
+      { id: 8, name: "Apricot nectar", brocho: "שהכל", category: "shehakol", page: 2 },
+      { id: 9, name: "Artichoke", brocho: "האדמה", category: "haadama", page: 2 },
+      { id: 10, name: "Baby food (finely pureed)", brocho: "שהכל", category: "shehakol", page: 2, note: "Finely pureed foods lose their original recognizable form." },
+      { id: 11, name: "Bagel chips", brocho: "מזונות", category: "mezonos", page: 2 },
+      { id: 12, name: "Bamboo shoots (vegetable)", brocho: "האדמה", category: "haadama", page: 2 },
+      { id: 13, name: "Banana bread", brocho: "מזונות", category: "mezonos", page: 2 },
+      { id: 14, name: "Banana chips (dried)", brocho: "האדמה", category: "haadama", page: 2 },
+      { id: 15, name: "Banana mashed", brocho: "האדמה", category: "haadama", page: 2 },
+      { id: 16, name: "Banana split", brocho: "Banana - האדמה; Ice cream - שהכל", category: "dual", page: 2, note: "Two-brocho food: say האדמה on banana and שהכל on ice cream." },
+      { id: 17, name: "Barley (raw, fresh)", brocho: "שהכל", category: "shehakol", page: 2 },
+      { id: 18, name: "Beer", brocho: "שהכל", category: "shehakol", page: 2 },
+      { id: 19, name: "Beets", brocho: "האדמה", category: "haadama", page: 2 },
+      { id: 20, name: "Bialy (type of roll)", brocho: "המוציא", category: "hamotzi", page: 2 },
+      // Page 3 (21 foods)
+      { id: 21, name: "Biscuit", brocho: "מזונות", category: "mezonos", page: 3 },
+      { id: 22, name: "Blackberry wine", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 23, name: "Borscht (clear or with small particles of beet)", brocho: "שהכל", category: "shehakol", page: 3, note: "Compare with Borscht with larger beet pieces (האדמה)." },
+      { id: 24, name: "Borscht (with larger pieces of beet)", brocho: "האדמה", category: "haadama", page: 3, note: "Larger recognizable pieces of beet make it האדמה." },
+      { id: 25, name: "Bran", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 26, name: "Bran flakes", brocho: "מזונות", category: "mezonos", page: 3 },
+      { id: 27, name: "Bran muffins", brocho: "מזונות", category: "mezonos", page: 3 },
+      { id: 28, name: "Brazil nuts", brocho: "העץ", category: "haetz", page: 3 },
+      { id: 29, name: "Bread crumbs", brocho: "המוציא", category: "hamotzi", page: 3 },
+      { id: 30, name: "Bread stuffing", brocho: "מזונות", category: "mezonos", page: 3 },
+      { id: 31, name: "Breaded fish", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 32, name: "Bubble gum", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 33, name: "Butter", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 34, name: "Carambola (star fruit)", brocho: "העץ", category: "haetz", page: 3 },
+      { id: 35, name: "Caramel candy", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 36, name: "Carob", brocho: "העץ", category: "haetz", page: 3 },
+      { id: 37, name: "Carrot juice", brocho: "שהכל", category: "shehakol", page: 3 },
+      { id: 38, name: "Casaba melon", brocho: "האדמה", category: "haadama", page: 3 },
+      { id: 39, name: "Cereals - Cheerios", brocho: "מזונות", category: "mezonos", page: 3, note: "Made from oats (one of the 5 grains)." },
+      { id: 40, name: "Cereals - Corn Flakes (made from corn flour)", brocho: "שהכל", category: "shehakol", page: 3, note: "Made from corn flour, not one of the 5 grains." },
+      { id: 41, name: "Cereals - Rice Krispies", brocho: "שהכל", category: "shehakol", page: 3 },
+      // Page 4 (21 foods)
+      { id: 42, name: "Challah (even with raisins)", brocho: "המוציא", category: "hamotzi", page: 4 },
+      { id: 43, name: "Cherry wine", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 44, name: "Chestnut (raw)", brocho: "שהכל", category: "shehakol", page: 4, note: "Raw chestnut is שהכל; roasted is העץ." },
+      { id: 45, name: "Chestnut (roasted)", brocho: "העץ", category: "haetz", page: 4, note: "Roasted chestnut is העץ; raw is שהכל." },
+      { id: 46, name: "Chewing gum", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 47, name: "Chicken", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 48, name: "Chicken fricassee", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 49, name: "Chumous", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 50, name: "Cider", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 51, name: "Cocoa puffs", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 52, name: "Coconut milk", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 53, name: "Corn meal (cooked)", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 54, name: "Cottage cheese", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 55, name: "Cotton candy", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 56, name: "Cough drops (flavored)", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 57, name: "Couscous (cooked grain)", brocho: "מזונות", category: "mezonos", page: 4 },
+      { id: 58, name: "Cream", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 59, name: "Cream cheese", brocho: "שהכל", category: "shehakol", page: 4 },
+      { id: 60, name: "Cream puffs", brocho: "מזונות", category: "mezonos", page: 4 },
+      { id: 61, name: "Croissant (type of baked dough)", brocho: "מזונות", category: "mezonos", page: 4 },
+      { id: 62, name: "Croutons (homemade from toasted Hamotzi bread)", brocho: "המוציא", category: "hamotzi", page: 4 },
+      // Page 5 (21 foods)
+      { id: 63, name: "Cucumbers", brocho: "האדמה", category: "haadama", page: 5 },
+      { id: 64, name: "Currant (small juicy fruit)", brocho: "העץ", category: "haetz", page: 5 },
+      { id: 65, name: "Danish", brocho: "מזונות", category: "mezonos", page: 5 },
+      { id: 66, name: "Dried fruit", brocho: "העץ", category: "haetz", page: 5 },
+      { id: 67, name: "Dumpling (matzoh)", brocho: "מזונות", category: "mezonos", page: 5 },
+      { id: 68, name: "Egg roll", brocho: "מזונות", category: "mezonos", page: 5 },
+      { id: 69, name: "Enchilada (crust from corn flour)", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 70, name: "Endive (a leafy plant)", brocho: "האדמה", category: "haadama", page: 5 },
+      { id: 71, name: "Falafel balls", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 72, name: "Filbert (type of nut)", brocho: "העץ", category: "haetz", page: 5 },
+      { id: 73, name: "Flounder", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 74, name: "Fruit cobbler", brocho: "מזונות", category: "mezonos", page: 5 },
+      { id: 75, name: "Fruit juice (except grape juice)", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 76, name: "Frosting", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 77, name: "Fruit leather", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 78, name: "Fruit pureed", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 79, name: "Fudge", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 80, name: "Gherkin", brocho: "האדמה", category: "haadama", page: 5 },
+      { id: 81, name: "Giblets (part of a bird)", brocho: "שהכל", category: "shehakol", page: 5 },
+      { id: 82, name: "Ginger bread", brocho: "מזונות", category: "mezonos", page: 5 },
+      { id: 83, name: "Goose", brocho: "שהכל", category: "shehakol", page: 5 },
+      // Page 6 (21 testable items)
+      { id: 84, name: "Gooseberry", brocho: "העץ", category: "haetz", page: 6 },
+      { id: 85, name: "Goulash (beef stew) - with larger pieces of meat and potato", brocho: "האדמה ושהכל", category: "dual", page: 6, note: "Say both האדמה (potato) and שהכל (meat)." },
+      { id: 86, name: "Goulash (beef stew) - with small pieces of meat and potato, if meat is majority", brocho: "שהכל", category: "shehakol", page: 6, note: "Small pieces follow the majority ingredient." },
+      { id: 87, name: "Goulash (beef stew) - with small pieces of meat and potato, if potato is majority", brocho: "האדמה", category: "haadama", page: 6, note: "Small pieces follow the majority ingredient." },
+      { id: 88, name: "Granola (made from precooked oats)", brocho: "מזונות", category: "mezonos", page: 6 },
+      { id: 89, name: "Gravy", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 90, name: "Guava (tropical fruit)", brocho: "העץ", category: "haetz", page: 6 },
+      { id: 91, name: "Guava nectar", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 92, name: "Gum", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 93, name: "Gumdrops", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 94, name: "Hamantashen", brocho: "מזונות", category: "mezonos", page: 6 },
+      { id: 95, name: "Honey wine (mead)", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 96, name: "Horseradish", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 97, name: "Hydroponically grown vegetables (grown without soil)", brocho: "שהכל", category: "shehakol", page: 6, note: "Grown in water without soil -> שהכל." },
+      { id: 98, name: "Ice cream sundae", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 99, name: "Icing", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 100, name: "Jello-type dessert", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 101, name: "Jelly Roll", brocho: "מזונות", category: "mezonos", page: 6 },
+      { id: 102, name: "Kale (type of cabbage)", brocho: "האדמה", category: "haadama", page: 6 },
+      { id: 103, name: "Ketchup (if eaten alone)", brocho: "שהכל", category: "shehakol", page: 6 },
+      { id: 104, name: "Kibbe Hamda balls (meatball)", brocho: "שהכל", category: "shehakol", page: 6 },
+      // Page 7 (21 foods)
+      { id: 105, name: "Kichel", brocho: "מזונות", category: "mezonos", page: 7 },
+      { id: 106, name: "Kiwi (type of fruit)", brocho: "העץ", category: "haetz", page: 7 },
+      { id: 107, name: "Knob Celery", brocho: "האדמה", category: "haadama", page: 7 },
+      { id: 108, name: "Kohlrabi Coleslaw", brocho: "האדמה", category: "haadama", page: 7 },
+      { id: 109, name: "Kumquat (type of fruit)", brocho: "העץ", category: "haetz", page: 7 },
+      { id: 110, name: "Lasagna (pasta in wide strips)", brocho: "מזונות", category: "mezonos", page: 7 },
+      { id: 111, name: "Latke - matzoh meal", brocho: "מזונות", category: "mezonos", page: 7 },
+      { id: 112, name: "Latke - potato (made from grated potatoes)", brocho: "האדמה", category: "haadama", page: 7 },
+      { id: 113, name: "Latke - potato (made from puree)", brocho: "שהכל", category: "shehakol", page: 7 },
+      { id: 114, name: "Leben", brocho: "שהכל", category: "shehakol", page: 7 },
+      { id: 115, name: "Leek (type of vegetable)", brocho: "האדמה", category: "haadama", page: 7 },
+      { id: 116, name: "Licorice", brocho: "שהכל", category: "shehakol", page: 7 },
+      { id: 117, name: "Lollipop", brocho: "שהכל", category: "shehakol", page: 7 },
+      { id: 118, name: "Loquat (fruit like a plum)", brocho: "העץ", category: "haetz", page: 7 },
+      { id: 119, name: "Lychee Nuts", brocho: "העץ", category: "haetz", page: 7 },
+      { id: 120, name: "Macadamia Nuts", brocho: "העץ", category: "haetz", page: 7 },
+      { id: 121, name: "Macaroni and Vegetable Casserole", brocho: "מזונות", category: "mezonos", page: 7 },
+      { id: 122, name: "Mandarin Orange", brocho: "העץ", category: "haetz", page: 7 },
+      { id: 123, name: "Mandelach", brocho: "מזונות", category: "mezonos", page: 7 },
+      { id: 124, name: "Mandelbread", brocho: "מזונות", category: "mezonos", page: 7 },
+      { id: 125, name: "Mango (type of fruit)", brocho: "העץ", category: "haetz", page: 7 },
+      // Page 8 (21 foods)
+      { id: 126, name: "Mango Nectar", brocho: "שהכל", category: "shehakol", page: 8 },
+      { id: 127, name: "Meat Stew", brocho: "שהכל", category: "shehakol", page: 8 },
+      { id: 128, name: "Melba Toast (made with liquids other than water)", brocho: "מזונות", category: "mezonos", page: 8 },
+      { id: 129, name: "Mock liver (not finely ground)", brocho: "האדמה", category: "haadama", page: 8 },
+      { id: 130, name: "Muenster Cheese", brocho: "שהכל", category: "shehakol", page: 8 },
+      { id: 131, name: "Muffin", brocho: "מזונות", category: "mezonos", page: 8 },
+      { id: 132, name: "Mulberries", brocho: "העץ", category: "haetz", page: 8 },
+      { id: 133, name: "Muskmelon", brocho: "האדמה", category: "haadama", page: 8 },
+      { id: 134, name: "Noodles and Cheese", brocho: "מזונות", category: "mezonos", page: 8 },
+      { id: 135, name: "Nougat Candy", brocho: "שהכל", category: "shehakol", page: 8 },
+      { id: 136, name: "Okra (type of vegetable)", brocho: "האדמה", category: "haadama", page: 8 },
+      { id: 137, name: "Onion Rings (with flour coating)", brocho: "מזונות", category: "mezonos", page: 8 },
+      { id: 138, name: "Onion Soup (from flavoring)", brocho: "שהכל", category: "shehakol", page: 8 },
+      { id: 139, name: "Onion Soup (from sautéed onions)", brocho: "האדמה", category: "haadama", page: 8 },
+      { id: 140, name: "Onions Fried", brocho: "האדמה", category: "haadama", page: 8 },
+      { id: 141, name: "Orange Juice", brocho: "שהכל", category: "shehakol", page: 8 },
+      { id: 142, name: "Orzo (type of macaroni)", brocho: "מזונות", category: "mezonos", page: 8 },
+      { id: 143, name: "Papaya (fruit - not from regular tree)", brocho: "האדמה", category: "haadama", page: 8, note: "Does not grow on a regular perennial tree -> האדמה." },
+      { id: 144, name: "Parsnip (root veg. like carrot)", brocho: "האדמה", category: "haadama", page: 8 },
+      { id: 145, name: "Passion fruit", brocho: "האדמה", category: "haadama", page: 8, note: "Grows on a vine -> האדמה." },
+      { id: 146, name: "Pasta", brocho: "מזונות", category: "mezonos", page: 8 },
+      // Page 9 (21 foods)
+      { id: 147, name: "Peach Nectar", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 148, name: "Pear Nectar", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 149, name: "Pepper Steak", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 150, name: "Persimmon (type of fruit)", brocho: "העץ", category: "haetz", page: 9 },
+      { id: 151, name: "Pickle Juice", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 152, name: "Pita Bread", brocho: "המוציא", category: "hamotzi", page: 9 },
+      { id: 153, name: "Pitcha (jelled broth)", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 154, name: "Pot roast", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 155, name: "Potato Pirogen (type of pastry)", brocho: "מזונות", category: "mezonos", page: 9 },
+      { id: 156, name: "Pumpkin", brocho: "האדמה", category: "haadama", page: 9 },
+      { id: 157, name: "Pumpkin Seeds", brocho: "האדמה", category: "haadama", page: 9 },
+      { id: 158, name: "Puree (of fruits or vegetables)", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 159, name: "Quiche: Broccoli, Spinach, or Mushroom", brocho: "מזונות", category: "mezonos", page: 9 },
+      { id: 160, name: "Quince (fruit similar to pear)", brocho: "העץ", category: "haetz", page: 9 },
+      { id: 161, name: "Ratatouille (a vegetable dish)", brocho: "האדמה", category: "haadama", page: 9 },
+      { id: 162, name: "Ravioli (type of pasta)", brocho: "מזונות", category: "mezonos", page: 9 },
+      { id: 163, name: "Rock Candy", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 164, name: "Romaine Lettuce", brocho: "האדמה", category: "haadama", page: 9 },
+      { id: 165, name: "Root Beer", brocho: "שהכל", category: "shehakol", page: 9 },
+      { id: 166, name: "Rugalech", brocho: "מזונות", category: "mezonos", page: 9 },
+      { id: 167, name: "Rum Balls", brocho: "שהכל", category: "shehakol", page: 9 },
+      // Page 10 (21 foods)
+      { id: 168, name: "Rutabagas (Yellow Turnip)", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 169, name: "Sabra (type of fruit)", brocho: "העץ", category: "haetz", page: 10 },
+      { id: 170, name: "Salmon Casserole (with noodles)", brocho: "מזונות", category: "mezonos", page: 10 },
+      { id: 171, name: "Salsify (thin parsnip bulb)", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 172, name: "Salt", brocho: "שהכל", category: "shehakol", page: 10 },
+      { id: 173, name: "Schnitzel", brocho: "שהכל", category: "shehakol", page: 10 },
+      { id: 174, name: "Sembussak (type of pastry)", brocho: "מזונות", category: "mezonos", page: 10 },
+      { id: 175, name: "Shallot (type of onion)", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 176, name: "Shishkabob (pieces of meat and vegetables)", brocho: "האדמה ושהכל", category: "dual", page: 10, note: "Two-brocho food: האדמה on vegetables and שהכל on meat." },
+      { id: 177, name: "Sour cream", brocho: "שהכל", category: "shehakol", page: 10 },
+      { id: 178, name: "Soya beans (whole)", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 179, name: "Sprouts", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 180, name: "Squash", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 181, name: "Star fruit", brocho: "העץ", category: "haetz", page: 10 },
+      { id: 182, name: "Strudel", brocho: "מזונות", category: "mezonos", page: 10 },
+      { id: 183, name: "Stuffing (made from bread, flour or matzoh meal)", brocho: "מזונות", category: "mezonos", page: 10 },
+      { id: 184, name: "Sweet Breads (meat)", brocho: "שהכל", category: "shehakol", page: 10 },
+      { id: 185, name: "Swiss Chard (type of vegetable)", brocho: "האדמה", category: "haadama", page: 10 },
+      { id: 186, name: "Taco Chips", brocho: "שהכל", category: "shehakol", page: 10 },
+      { id: 187, name: "Taffy", brocho: "שהכל", category: "shehakol", page: 10 },
+      { id: 188, name: "Taro", brocho: "האדמה", category: "haadama", page: 10 },
+      // Page 11 (15 foods)
+      { id: 189, name: "Tarts", brocho: "מזונות", category: "mezonos", page: 11 },
+      { id: 190, name: "Techina", brocho: "שהכל", category: "shehakol", page: 11 },
+      { id: 191, name: "Teiglech", brocho: "מזונות", category: "mezonos", page: 11 },
+      { id: 192, name: "Tofu", brocho: "שהכל", category: "shehakol", page: 11 },
+      { id: 193, name: "Tofutti", brocho: "שהכל", category: "shehakol", page: 11 },
+      { id: 194, name: "Tzimmes", brocho: "האדמה", category: "haadama", page: 11 },
+      { id: 195, name: "Ugli Fruit", brocho: "העץ", category: "haetz", page: 11 },
+      { id: 196, name: "Vegetable Cutlet (with pieces of vegetable)", brocho: "האדמה", category: "haadama", page: 11 },
+      { id: 197, name: "Vegetarian Liver (not finely ground)", brocho: "האדמה", category: "haadama", page: 11 },
+      { id: 198, name: "Vitamins (flavored and chewable)", brocho: "שהכל", category: "shehakol", page: 11 },
+      { id: 199, name: "Wafer", brocho: "מזונות", category: "mezonos", page: 11 },
+      { id: 200, name: "Watercress", brocho: "האדמה", category: "haadama", page: 11 },
+      { id: 201, name: "Watermelon seeds", brocho: "האדמה", category: "haadama", page: 11 },
+      { id: 202, name: "Yogurt (fruit flavored)", brocho: "שהכל", category: "shehakol", page: 11 },
+      { id: 203, name: "Zwieback (twice-baked bread, similar to biscotti)", brocho: "מזונות", category: "mezonos", page: 11 }
+    ];
+
+    const CROSS_REFS = [
+      { name: "Beef stew", ref: "see Goulash", page: 2, target: "Goulash" },
+      { name: "Casserole (beef stew)", ref: "see Goulash", page: 3, target: "Goulash" }
+    ];
+
+    const CATEGORIES = {
+      hamotzi:  { label: "המוציא", eng: "Hamotzi", cls: "b-hamotzi" },
+      mezonos:  { label: "מזונות", eng: "Mezonos", cls: "b-mezonos" },
+      haetz:    { label: "העץ", eng: "Ha'etz", cls: "b-haetz" },
+      haadama:  { label: "האדמה", eng: "Ha'adama", cls: "b-haadama" },
+      shehakol: { label: "שהכל", eng: "Shehakol", cls: "b-shehakol" },
+      dual:     { label: "שתי ברכות", eng: "Dual / Two Brochos", cls: "b-dual" }
+    };
+
+    const TRICKY_RULES = [
+      { title: "Borscht", items: ["Clear or small particles of beet → שהכל", "With larger pieces of beet → האדמה"] },
+      { title: "Chestnut", items: ["Raw chestnut → שהכל", "Roasted chestnut → העץ"] },
+      { title: "Latke (3 Cases)", items: ["Matzoh meal → מזונות", "Grated potatoes → האדמה", "Made from puree → שהכל"] },
+      { title: "Onion Soup", items: ["From flavoring → שהכל", "From sautéed onions → האדמה"] },
+      { title: "Goulash / Beef Stew (3 Cases)", items: ["Larger pieces of meat & potato → האדמה ושהכל", "Small pieces, meat is majority → שהכל", "Small pieces, potato is majority → האדמה"] },
+      { title: "Two-Brocho Foods", items: ["Banana split → Banana: האדמה; Ice cream: שהכל", "Shishkabob (meat & vegetables) → האדמה ושהכל"] },
+      { title: "Surprising Soil / Tree Rules", items: ["Papaya → האדמה (not from regular tree)", "Passion fruit → האדמה", "Hydroponically grown vegetables → שהכל", "Dried fruit → העץ", "Pureed fruit/veg & fruit juices (except grape) → שהכל"] },
+      { title: "Cereals & Grains", items: ["Cheerios → מזונות", "Corn Flakes (from corn flour) → שהכל", "Rice Krispies → שהכל", "Cocoa puffs → שהכל", "Bran → שהכל vs Bran flakes/muffins → מזונות"] },
+      { title: "Hamotzi vs Mezonos Breads", items: ["המוציא: Bialy, Bread crumbs, Challah, Croutons (homemade toasted Hamotzi), Pita Bread", "מזונות: Zwieback, Melba Toast (other liquids), Bread stuffing, Biscuit, Bagel chips"] },
+      { title: "Ground vs Pureed", items: ["Mock / Vegetarian liver (not finely ground) → האדמה", "Chumous & baby food (finely pureed) → שהכל"] }
+    ];
+
+    const RANKS = [
+      { name: "Egg", emoji: "🥚", min: 0 },
+      { name: "Worker Bee", emoji: "🐝", min: 100 },
+      { name: "Pollen Scout", emoji: "🌼", min: 250 },
+      { name: "Honey Maker", emoji: "🍯", min: 500 },
+      { name: "Hive Captain", emoji: "⭐", min: 900 },
+      { name: "Royal Bee", emoji: "👑", min: 1400 },
+      { name: "Grand Bee Champion", emoji: "🏆", min: 2000 }
+    ];
+
+    const MILESTONES = [
+      { title: "Quiz 1", eng: "Sun, Dec 27, 2026", heb: "י״ז טבת", date: "2026-12-27T09:00:00-05:00" },
+      { title: "Quiz 2", eng: "Wed, Jan 6, 2027", heb: "כ״ז טבת", date: "2027-01-06T09:00:00-05:00" },
+      { title: "Grand Brochos Bee", eng: "Sun, Jan 10, 2027", heb: "ב׳ שבט", date: "2027-01-10T09:00:00-05:00" }
+    ];
+
+    const AVATARS = ["🐝", "🍯", "🌻", "👑", "📚", "✨"];
+    const STORAGE_KEY = "br_brochos_bee_v22";
+    const ADMIN_HASH_KEY = "br_brochos_admin_hash_v22";
+    const DEFAULT_ADMIN_HASH = "f8d0e5b4f0b7f6e6b7c2d0f4e6a2c8d1"; // replaced dynamically below
+
+    /* =====================================================================
+       2. PURE-JS SHA-256 FALLBACK (works on file:// & HTTP)
+       ===================================================================== */
+    function sha256Pure(ascii) {
+      function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = "length";
+      let i, j, result = "";
+      const words = [], asciiBitLength = ascii[lengthProperty] * 8;
+      let hash = sha256Pure.h = sha256Pure.h || [];
+      const k = sha256Pure.k = sha256Pure.k || [];
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii[lengthProperty] % 64 - 56) ascii += "\x00";
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? "0" : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSha256(str) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (e) {}
+      return sha256Pure(str);
+    }
+
+    /* =====================================================================
+       3. STATE & STORAGE
+       ===================================================================== */
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function createDefaultState() {
+      return {
+        id: "loc_" + Math.random().toString(36).slice(2, 10),
+        nickname: "",
+        grade: "6",
+        avatar: "🐝",
+        xp: 0,
+        streak: 0,
+        lastStudyDate: "",
+        dailyDate: todayStr(),
+        dailyCount: 0,
+        dailyGoal: 15,
+        mastery: {},      // { [foodId]: "learning" | "review" | "mastered" }
+        attempts: {},     // { [foodId]: { ok: 0, miss: 0 } }
+        lastActive: new Date().toISOString()
+      };
+    }
+
+    let state = createDefaultState();
+    let soundOn = true;
+    let adminUnlocked = false;
+    let adminStudents = [];
+    let adminGradeFilter = "all";
+    let lbGradeFilter = "all";
+    let versionTaps = 0;
+    let versionTapTimer = null;
+    let currentView = "home";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(createDefaultState(), parsed);
+          if (state.dailyDate !== todayStr()) {
+            state.dailyDate = todayStr();
+            state.dailyCount = 0;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        state.lastActive = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeader();
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function getRank(xp) {
+      let cur = RANKS[0];
+      let next = null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].min) {
+          cur = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      return { cur, next };
+    }
+
+    function awardXP(amount, countDaily) {
+      const before = getRank(state.xp).cur.name;
+      state.xp += amount;
+      const td = todayStr();
+      if (state.dailyDate !== td) {
+        state.dailyDate = td;
+        state.dailyCount = 0;
+      }
+      if (countDaily) {
+        state.dailyCount += 1;
+        if (state.lastStudyDate !== td) {
+          const yest = new Date(Date.now() - 86400000);
+          const ys = `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, "0")}-${String(yest.getDate()).padStart(2, "0")}`;
+          state.streak = (state.lastStudyDate === ys) ? state.streak + 1 : 1;
+          state.lastStudyDate = td;
+        }
+      }
+      const after = getRank(state.xp).cur;
+      if (after.name !== before) {
+        showToast(`Rank Up! ${after.emoji} ${after.name}!`);
+        burstConfetti();
+      }
+      saveState();
+    }
+
+    function recordAttempt(foodId, isCorrect) {
+      if (!state.attempts[foodId]) state.attempts[foodId] = { ok: 0, miss: 0 };
+      if (isCorrect) {
+        state.attempts[foodId].ok += 1;
+        state.mastery[foodId] = "mastered";
+      } else {
+        state.attempts[foodId].miss += 1;
+        state.mastery[foodId] = "review";
+      }
+      saveState();
+    }
+
+    function getMissedIds() {
+      return FOODS.filter(f => (state.attempts[f.id]?.miss || 0) > 0 && state.mastery[f.id] !== "mastered").map(f => f.id);
+    }
+
+    function countMastery() {
+      let mastered = 0, learning = 0, review = 0;
+      FOODS.forEach(f => {
+        const s = state.mastery[f.id];
+        if (s === "mastered") mastered++;
+        else if (s === "learning") learning++;
+        else if (s === "review") review++;
+      });
+      return { mastered, learning, review, unseen: FOODS.length - mastered - learning - review };
+    }
+
+    /* =====================================================================
+       4. AUDIO, TOAST & CONFETTI
+       ===================================================================== */
+    function playChime(ok) {
+      if (!soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = ok ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(ok ? 587 : 260, ctx.currentTime);
+        if (ok) osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    function burstConfetti() {
+      try {
+        const c = document.getElementById("confetti-canvas");
+        const ctx = c.getContext("2d");
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        c.hidden = false;
+        const colors = ["#F59E0B", "#D97706", "#16A34A", "#38BDF8", "#C084FC"];
+        const parts = Array.from({ length: 48 }, () => ({
+          x: Math.random() * c.width,
+          y: -10 - Math.random() * 80,
+          r: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        let frame = 0;
+        function tick() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          parts.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          frame++;
+          if (frame < 75) requestAnimationFrame(tick);
+          else { ctx.clearRect(0, 0, c.width, c.height); c.hidden = true; }
+        }
+        requestAnimationFrame(tick);
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       5. NAVIGATION & MODALS (NATIVE HTML hidden ONLY)
+       ===================================================================== */
+    const ALL_VIEWS = ["home", "flashcards", "quiz", "games", "booklet", "leaderboard", "admin"];
+
+    function showView(view) {
+      currentView = view;
+      ALL_VIEWS.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.hidden = (v !== view);
+      });
+      const dock = document.getElementById("bottom-dock");
+      if (dock) dock.hidden = (view === "admin");
+      document.querySelectorAll(".dock-btn").forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (view === "home") renderHome();
+      if (view === "flashcards") renderFlashcard();
+      if (view === "booklet") renderBooklet();
+      if (view === "leaderboard") renderLeaderboard();
+      if (view === "admin") renderAdmin();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.hidden = false;
+      m.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.hidden = true;
+      m.setAttribute("aria-hidden", "true");
+    }
+
+    function updateHeader() {
+      document.getElementById("hdr-avatar").textContent = state.avatar || "🐝";
+      document.getElementById("hdr-name").textContent = state.nickname || "Student";
+      document.getElementById("hdr-xp").textContent = state.xp + " XP";
+    }
+
+    /* =====================================================================
+       6. HOME VIEW
+       ===================================================================== */
+    function renderHome() {
+      document.getElementById("home-greeting").textContent = state.nickname
+        ? `Hi, ${state.nickname}! (Grade ${state.grade})`
+        : "Welcome, Student!";
+
+      // Milestones
+      const now = Date.now();
+      let foundNext = false;
+      document.getElementById("milestone-grid").innerHTML = MILESTONES.map(m => {
+        const diffDays = Math.max(0, Math.ceil((new Date(m.date).getTime() - now) / 86400000));
+        const isNext = !foundNext && diffDays >= 0;
+        if (isNext) foundNext = true;
+        return `<div class="milestone-card ${isNext ? "next" : ""}">
+          <div class="tiny bold muted">${esc(m.title)} ${isNext ? "· Next" : ""}</div>
+          <div class="milestone-days">${diffDays} day${diffDays === 1 ? "" : "s"}</div>
+          <div class="small bold">${esc(m.eng)}</div>
+          <div class="tiny heb muted">${esc(m.heb)}</div>
+        </div>`;
+      }).join("");
+
+      // Rank & Daily Goal
+      const { cur, next } = getRank(state.xp);
+      document.getElementById("home-rank-badge").textContent = `${cur.emoji} ${cur.name}`;
+      document.getElementById("home-xp").textContent = state.xp;
+      if (next) {
+        const pct = Math.min(100, Math.round(((state.xp - cur.min) / (next.min - cur.min)) * 100));
+        document.getElementById("home-next-rank").textContent = `${next.min - state.xp} to ${next.name}`;
+        document.getElementById("home-rank-bar").style.width = pct + "%";
+      } else {
+        document.getElementById("home-next-rank").textContent = "Max Rank!";
+        document.getElementById("home-rank-bar").style.width = "100%";
+      }
+      document.getElementById("home-daily-text").textContent = `${state.dailyCount} / ${state.dailyGoal}`;
+      document.getElementById("home-daily-bar").style.width = Math.min(100, Math.round((state.dailyCount / state.dailyGoal) * 100)) + "%";
+      document.getElementById("home-streak").textContent = `${state.streak} day${state.streak === 1 ? "" : "s"}`;
+
+      // Mastery
+      const m = countMastery();
+      const mPct = Math.round((m.mastered / FOODS.length) * 100);
+      document.getElementById("home-mastered-pct").textContent = mPct + "%";
+      document.getElementById("home-mastery-bar").style.width = mPct + "%";
+      document.getElementById("stat-mastered").textContent = m.mastered;
+      document.getElementById("stat-learning").textContent = m.learning;
+      document.getElementById("stat-review").textContent = m.review;
+      document.getElementById("stat-unseen").textContent = m.unseen;
+
+      // Showdown mini
+      renderShowdownInto(document.getElementById("home-showdown"));
+    }
+
+    function getAllStudentsList() {
+      const m = countMastery();
+      const me = {
+        id: state.id,
+        nickname: state.nickname || "You (Student)",
+        grade: String(state.grade || "6"),
+        avatar: state.avatar || "🐝",
+        xp: state.xp,
+        mastered: m.mastered,
+        attempts: state.attempts,
+        lastActive: state.lastActive,
+        isMe: true
+      };
+      return [me];
+    }
+
+    function renderShowdownInto(container) {
+      const list = getAllStudentsList();
+      const grades = ["6", "7", "8"].map(g => {
+        const rows = list.filter(s => s.grade === g);
+        const xp = rows.reduce((a, b) => a + (b.xp || 0), 0);
+        const avgM = rows.length ? Math.round((rows.reduce((a, b) => a + (b.mastered || 0), 0) / (rows.length * FOODS.length)) * 100) : 0;
+        return { g, count: rows.length, xp, avgM };
+      });
+      const maxXP = Math.max(100, ...grades.map(x => x.xp));
+      container.innerHTML = grades.map(x => `<div class="mb-8">
+        <div class="between small">
+          <span class="bold">${x.g}th Grade (${x.count})</span>
+          <span class="muted">${x.xp} XP · ${x.avgM}% avg</span>
+        </div>
+        <div class="progress-track mt-8" style="height:10px;">
+          <div class="progress-fill" style="width:${Math.round((x.xp / maxXP) * 100)}%;"></div>
+        </div>
+      </div>`).join("");
+    }
+
+    /* =====================================================================
+       7. 3D FLASHCARDS
+       ===================================================================== */
+    let fcFilter = "all";
+    let fcBrocho = "all";
+    let fcDeck = [...FOODS];
+    let fcIndex = 0;
+
+    function rebuildFcDeck(shuffle) {
+      fcDeck = FOODS.filter(f => {
+        if (fcBrocho !== "all" && f.category !== fcBrocho) return false;
+        const st = state.mastery[f.id] || "unseen";
+        if (fcFilter === "unseen") return st === "unseen";
+        if (fcFilter === "learning") return st === "learning";
+        if (fcFilter === "review") return st === "review";
+        if (fcFilter === "mastered") return st === "mastered";
+        if (fcFilter === "dual") return f.category === "dual";
+        return true;
+      });
+      if (shuffle) fcDeck.sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById("fc-stage");
+      const empty = document.getElementById("fc-empty");
+      if (!fcDeck.length) {
+        stage.hidden = true;
+        empty.hidden = false;
+        document.getElementById("fc-counter").textContent = "0 / 0";
+        return;
+      }
+      stage.hidden = false;
+      empty.hidden = true;
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const f = fcDeck[fcIndex];
+      const st = state.mastery[f.id] || "unseen";
+      document.getElementById("fc-counter").textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById("fc-page").textContent = "p." + f.page;
+      document.getElementById("fc-back-page").textContent = "p." + f.page;
+      const stEl = document.getElementById("fc-status");
+      stEl.textContent = st === "mastered" ? "Mastered" : st === "learning" ? "Learning" : st === "review" ? "Needs Review" : "Unseen";
+      stEl.className = "pill-status " + (st === "mastered" ? "st-mastered" : st === "learning" ? "st-learning" : st === "review" ? "st-review" : "");
+      document.getElementById("fc-food-name").textContent = f.name;
+      document.getElementById("fc-back-food").textContent = f.name;
+      const pill = document.getElementById("fc-brocho-pill");
+      pill.textContent = f.brocho;
+      pill.className = "pill fc-brocho heb " + (CATEGORIES[f.category]?.cls || "b-shehakol");
+      document.getElementById("fc-note").textContent = f.note || "";
+      document.getElementById("fc-card").classList.remove("flipped");
+    }
+
+    /* =====================================================================
+       8. QUIZ ARENA
+       ===================================================================== */
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizMissed = [];
+    let quizAnswered = false;
+    let quizTimerInt = null;
+    let quizTimeLeft = 15;
+
+    function startQuiz(overrideIds) {
+      clearInterval(quizTimerInt);
+      const countVal = document.getElementById("quiz-count").value;
+      const brochoVal = document.getElementById("quiz-brocho").value;
+      let pool = [];
+      if (overrideIds && overrideIds.length) {
+        pool = FOODS.filter(f => overrideIds.includes(f.id));
+      } else if (countVal === "missed") {
+        const missed = getMissedIds();
+        pool = FOODS.filter(f => missed.includes(f.id));
+        if (!pool.length) { showToast("No missed foods yet! Starting a 10-Q quiz."); pool = [...FOODS]; }
+      } else {
+        pool = FOODS.filter(f => brochoVal === "all" || f.category === brochoVal);
+      }
+      if (!pool.length) pool = [...FOODS];
+      pool.sort(() => Math.random() - 0.5);
+      const limit = (overrideIds || countVal === "all" || countVal === "missed") ? pool.length : Number(countVal);
+      quizQueue = pool.slice(0, limit);
+      quizIdx = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizMissed = [];
+      document.getElementById("quiz-setup").hidden = true;
+      document.getElementById("quiz-summary").hidden = true;
+      document.getElementById("quiz-play").hidden = false;
+      renderQuizQ();
+    }
+
+    function renderQuizQ() {
+      clearInterval(quizTimerInt);
+      quizAnswered = false;
+      const f = quizQueue[quizIdx];
+      document.getElementById("quiz-progress").textContent = `Question ${quizIdx + 1} / ${quizQueue.length}`;
+      document.getElementById("quiz-score").textContent = `Score: ${quizScore}`;
+      document.getElementById("quiz-streak").textContent = `🔥 ${quizStreak}`;
+      document.getElementById("quiz-bar").style.width = Math.round((quizIdx / quizQueue.length) * 100) + "%";
+      document.getElementById("quiz-page").textContent = "p." + f.page;
+      document.getElementById("quiz-food").textContent = f.name;
+      document.getElementById("quiz-feedback").hidden = true;
+      document.getElementById("quiz-next-btn").hidden = true;
+
+      const cats = ["hamotzi", "mezonos", "haetz", "haadama", "shehakol", "dual"];
+      document.getElementById("quiz-options").innerHTML = cats.map(c =>
+        `<button type="button" class="quiz-opt" data-cat="${c}"><span class="heb">${CATEGORIES[c].label}</span><span class="tiny muted">${CATEGORIES[c].eng}</span></button>`
+      ).join("");
+      document.querySelectorAll("#quiz-options .quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => answerQuiz(btn.dataset.cat, btn));
+      });
+
+      const timerOn = document.getElementById("quiz-timer-toggle").checked;
+      const tBadge = document.getElementById("quiz-timer-badge");
+      if (timerOn) {
+        quizTimeLeft = 15;
+        tBadge.hidden = false;
+        tBadge.textContent = quizTimeLeft + "s";
+        quizTimerInt = setInterval(() => {
+          quizTimeLeft--;
+          tBadge.textContent = quizTimeLeft + "s";
+          if (quizTimeLeft <= 0) {
+            clearInterval(quizTimerInt);
+            answerQuiz(null, null);
+          }
+        }, 1000);
+      } else {
+        tBadge.hidden = true;
+      }
+    }
+
+    function answerQuiz(chosenCat, btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      clearInterval(quizTimerInt);
+      const f = quizQueue[quizIdx];
+      const ok = chosenCat === f.category;
+      recordAttempt(f.id, ok);
+      if (ok) {
+        quizScore++;
+        quizStreak++;
+        awardXP(10 + (quizStreak >= 3 ? 5 : 0), true);
+        playChime(true);
+        if (btnEl) btnEl.classList.add("correct");
+      } else {
+        quizStreak = 0;
+        quizMissed.push(f.id);
+        awardXP(2, true);
+        playChime(false);
+        if (btnEl) btnEl.classList.add("wrong");
+        const correctBtn = document.querySelector(`#quiz-options .quiz-opt[data-cat="${f.category}"]`);
+        if (correctBtn) correctBtn.classList.add("correct");
+      }
+      document.getElementById("quiz-score").textContent = `Score: ${quizScore}`;
+      document.getElementById("quiz-streak").textContent = `🔥 ${quizStreak}`;
+      const fb = document.getElementById("quiz-feedback");
+      fb.hidden = false;
+      fb.innerHTML = `<div class="bold mb-8">${ok ? "Correct! +10 Honey Drops" : chosenCat === null ? "Time's up!" : "Not quite — keep going!"}</div>
+        <span class="pill ${CATEGORIES[f.category].cls} heb">${esc(f.brocho)}</span>
+        ${f.note ? `<div class="small muted mt-8">${esc(f.note)}</div>` : ""}`;
+      document.getElementById("quiz-next-btn").hidden = false;
+    }
+
+    function finishQuiz() {
+      clearInterval(quizTimerInt);
+      document.getElementById("quiz-play").hidden = true;
+      document.getElementById("quiz-summary").hidden = false;
+      const pct = Math.round((quizScore / quizQueue.length) * 100);
+      document.getElementById("quiz-sum-emoji").textContent = pct >= 80 ? "🏆" : pct >= 50 ? "🌟" : "🐝";
+      document.getElementById("quiz-sum-title").textContent = `${quizScore} / ${quizQueue.length} (${pct}%)`;
+      document.getElementById("quiz-sum-stats").textContent = quizMissed.length ? `You missed ${quizMissed.length} food(s). Retry them to boost your mastery!` : "Perfect round! Amazing work!";
+      document.getElementById("quiz-retry-missed").hidden = !quizMissed.length;
+      if (pct >= 80) burstConfetti();
+    }
+
+    /* =====================================================================
+       9. GAMES HUB (SORT THE HIVE + BEE STAGE SIMULATOR)
+       ===================================================================== */
+    let hiveDeck = [], hiveIdx = 0, hiveScore = 0, hiveStreak = 0;
+
+    function initHive() {
+      hiveDeck = [...FOODS].sort(() => Math.random() - 0.5).slice(0, 12);
+      hiveIdx = 0;
+      hiveScore = 0;
+      hiveStreak = 0;
+      document.getElementById("hive-play").hidden = false;
+      document.getElementById("hive-summary").hidden = true;
+      renderHive();
+    }
+
+    function renderHive() {
+      if (hiveIdx >= hiveDeck.length) {
+        document.getElementById("hive-play").hidden = true;
+        document.getElementById("hive-summary").hidden = false;
+        document.getElementById("hive-sum-text").textContent = `You sorted ${hiveScore} / ${hiveDeck.length} correctly!`;
+        if (hiveScore >= 9) burstConfetti();
+        return;
+      }
+      const f = hiveDeck[hiveIdx];
+      document.getElementById("hive-score").textContent = `${hiveScore} / ${hiveDeck.length}`;
+      document.getElementById("hive-streak").textContent = `🔥 ${hiveStreak}`;
+      document.getElementById("hive-food-name").textContent = f.name;
+      const next = hiveDeck[hiveIdx + 1];
+      document.getElementById("hive-next-preview").textContent = next ? `Next: ${next.name}` : "Last food in this round!";
+    }
+
+    function handleHiveSort(binCat) {
+      if (hiveIdx >= hiveDeck.length) return;
+      const f = hiveDeck[hiveIdx];
+      const ok = binCat === f.category;
+      const card = document.getElementById("hive-active-card");
+      const fb = document.getElementById("hive-feedback");
+      recordAttempt(f.id, ok);
+      fb.hidden = false;
+      if (ok) {
+        hiveScore++;
+        hiveStreak++;
+        awardXP(10, true);
+        playChime(true);
+        fb.innerHTML = `<span class="bold" style="color:#166534;">Nice!</span> ${esc(f.name)} → <span class="pill ${CATEGORIES[f.category].cls} heb">${esc(f.brocho)}</span>`;
+      } else {
+        hiveStreak = 0;
+        playChime(false);
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        fb.innerHTML = `<span class="bold" style="color:#991B1B;">Oops!</span> ${esc(f.name)} is <span class="pill ${CATEGORIES[f.category].cls} heb">${esc(f.brocho)}</span>`;
+      }
+      hiveIdx++;
+      setTimeout(renderHive, 420);
+    }
+
+    // Bee Stage
+    let stageFood = null;
+    function nextStageFood() {
+      stageFood = FOODS[Math.floor(Math.random() * FOODS.length)];
+      document.getElementById("stage-food").textContent = stageFood.name;
+      document.getElementById("stage-hint").hidden = true;
+      document.getElementById("stage-result").hidden = true;
+      const cats = ["hamotzi", "mezonos", "haetz", "haadama", "shehakol", "dual"];
+      document.getElementById("stage-options").innerHTML = cats.map(c =>
+        `<button type="button" class="quiz-opt" data-scat="${c}"><span class="heb">${CATEGORIES[c].label}</span></button>`
+      ).join("");
+      document.querySelectorAll("#stage-options .quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ok = btn.dataset.scat === stageFood.category;
+          recordAttempt(stageFood.id, ok);
+          if (ok) { awardXP(15, true); playChime(true); btn.classList.add("correct"); }
+          else { playChime(false); btn.classList.add("wrong"); }
+          revealStage(ok ? "Bravo! +15 Honey Drops" : "Good try! Here's the exact brocho:");
+        });
+      });
+    }
+
+    function revealStage(heading) {
+      const res = document.getElementById("stage-result");
+      res.hidden = false;
+      res.innerHTML = `<div class="bold mb-8">${esc(heading || "Answer")}</div>
+        <span class="pill ${CATEGORIES[stageFood.category].cls} heb">${esc(stageFood.brocho)}</span>
+        ${stageFood.note ? `<div class="small muted mt-8">${esc(stageFood.note)}</div>` : ""}`;
+    }
+
+    /* =====================================================================
+       10. STUDY BOOKLET
+       ===================================================================== */
+    function renderBooklet() {
+      const q = (document.getElementById("bk-search").value || "").trim().toLowerCase();
+      const b = document.getElementById("bk-brocho").value;
+      const p = document.getElementById("bk-page").value;
+      const st = document.getElementById("bk-status").value;
+      const sort = document.getElementById("bk-sort").value;
+
+      let rows = FOODS.filter(f => {
+        if (b !== "all" && f.category !== b) return false;
+        if (p !== "all" && String(f.page) !== p) return false;
+        const fst = state.mastery[f.id] || "unseen";
+        if (st !== "all" && fst !== st) return false;
+        if (q && !(`${f.name} ${f.brocho} ${f.note || ""}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === "az") rows.sort((a, b) => a.name.localeCompare(b.name));
+      else if (sort === "brocho") rows.sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+      else if (sort === "missed") rows.sort((a, b) => (state.attempts[b.id]?.miss || 0) - (state.attempts[a.id]?.miss || 0));
+      else rows.sort((a, b) => a.page - b.page || a.id - b.id);
+
+      const refs = CROSS_REFS.filter(r => {
+        if (b !== "all" || st !== "all") return false;
+        if (p !== "all" && String(r.page) !== p) return false;
+        if (q && !(`${r.name} ${r.ref}`).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("bk-count").textContent = `Showing ${rows.length} testable foods (+ ${refs.length} cross-references) · Booklet total: 203 foods + 2 cross-refs = 205 entries`;
+
+      let html = rows.map(f => {
+        const fst = state.mastery[f.id] || "unseen";
+        const sCls = fst === "mastered" ? "st-mastered" : fst === "learning" ? "st-learning" : fst === "review" ? "st-review" : "";
+        return `<tr class="clickable-row" data-food-id="${f.id}">
+          <td class="tiny muted">${f.id}</td>
+          <td><div class="bold">${esc(f.name)}</div>${f.note ? `<div class="tiny muted">${esc(f.note)}</div>` : ""}</td>
+          <td><span class="pill ${CATEGORIES[f.category].cls} heb">${esc(f.brocho)}</span></td>
+          <td><span class="pill-page">p.${f.page}</span></td>
+          <td><span class="pill-status ${sCls}">${fst}</span></td>
+        </tr>`;
+      }).join("");
+
+      html += refs.map(r => `<tr class="crossref-row clickable-row" data-xref="${esc(r.target)}">
+        <td class="tiny muted">↪</td>
+        <td>${esc(r.name)}</td>
+        <td><a href="#" onclick="return false;">${esc(r.ref)}</a></td>
+        <td><span class="pill-page">p.${r.page}</span></td>
+        <td><span class="tiny muted">Cross-ref</span></td>
+      </tr>`).join("");
+
+      document.getElementById("bk-tbody").innerHTML = html;
+      document.querySelectorAll("#bk-tbody tr[data-xref]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          document.getElementById("bk-search").value = tr.dataset.xref;
+          renderBooklet();
+        });
+      });
+
+      // Tricky cards
+      document.getElementById("tricky-cards").innerHTML = TRICKY_RULES.map(r => `<div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">${esc(r.title)}</h3>
+        <ul style="margin:0; padding-left:18px; font-size:14px;">
+          ${r.items.map(it => `<li class="mb-8">${esc(it)}</li>`).join("")}
+        </ul>
+      </div>`).join("");
+    }
+
+    /* =====================================================================
+       11. LEADERBOARD
+       ===================================================================== */
+    function renderLeaderboard() {
+      renderShowdownInto(document.getElementById("lb-showdown"));
+      const rows = getAllStudentsList()
+        .filter(s => lbGradeFilter === "all" || s.grade === lbGradeFilter)
+        .sort((a, b) => (b.xp || 0) - (a.xp || 0));
+      document.getElementById("lb-tbody").innerHTML = rows.map((s, i) => `<tr style="${s.isMe ? "background-color:#FFF8E6;" : ""}">
+        <td class="bold">#${i + 1}</td>
+        <td>${esc(s.avatar || "🐝")} <strong>${esc(s.nickname)}</strong></td>
+        <td>${esc(s.grade)}th</td>
+        <td class="bold" style="color:var(--accent);">${s.xp || 0}</td>
+        <td>${s.mastered || 0} / 203</td>
+      </tr>`).join("");
+    }
+
+    /* =====================================================================
+       12. HIDDEN ADMIN PANEL (ZERO VISIBLE UI LINKS)
+       ===================================================================== */
+    async function getExpectedAdminHash() {
+      try {
+        const saved = localStorage.getItem(ADMIN_HASH_KEY);
+        if (saved) return saved;
+      } catch (e) {}
+      return await computeSha256("BR6826");
+    }
+
+    function openAdminGate() {
+      document.getElementById("admin-pw-input").value = "";
+      document.getElementById("admin-pw-error").hidden = true;
+      openModal("modal-admin-passcode");
+      setTimeout(() => document.getElementById("admin-pw-input").focus(), 60);
+    }
+
+    async function verifyAdminPasscode() {
+      const val = document.getElementById("admin-pw-input").value;
+      const enteredHash = await computeSha256(val);
+      const expected = await getExpectedAdminHash();
+      if (enteredHash === expected) {
+        adminUnlocked = true;
+        closeModal("modal-admin-passcode");
+        showView("admin");
+      } else {
+        document.getElementById("admin-pw-error").hidden = false;
+      }
+    }
+
+    function renderAdmin() {
+      if (!adminUnlocked) { showView("home"); return; }
+      const q = (document.getElementById("admin-search").value || "").toLowerCase();
+      adminStudents = getAllStudentsList();
+      const filtered = adminStudents.filter(s => {
+        if (adminGradeFilter !== "all" && s.grade !== adminGradeFilter) return false;
+        if (q && !(s.nickname || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const totalXP = filtered.reduce((a, b) => a + (b.xp || 0), 0);
+      const avgM = filtered.length ? Math.round((filtered.reduce((a, b) => a + (b.mastered || 0), 0) / (filtered.length * FOODS.length)) * 100) : 0;
+      let totalAtt = 0;
+      const missCounts = {};
+      filtered.forEach(s => {
+        Object.entries(s.attempts || {}).forEach(([id, v]) => {
+          totalAtt += (v.ok || 0) + (v.miss || 0);
+          if (v.miss) missCounts[id] = (missCounts[id] || 0) + v.miss;
+        });
+      });
+
+      document.getElementById("admin-kpis").innerHTML = [
+        ["Total Students", filtered.length],
+        ["Avg Mastery", avgM + "%"],
+        ["Total Honey Drops", totalXP],
+        ["Total Attempts", totalAtt]
+      ].map(([l, v]) => `<div class="card center"><div class="stat-num" style="color:var(--accent);">${v}</div><div class="tiny bold muted">${l}</div></div>`).join("");
+
+      const topMissed = Object.entries(missCounts).sort((a, b) => b[1] - a[1]).slice(0, 15);
+      document.getElementById("admin-heatmap").innerHTML = topMissed.length
+        ? topMissed.map(([id, c]) => {
+            const f = FOODS.find(x => x.id === Number(id));
+            return f ? `<div class="card-soft between"><span class="small bold">${esc(f.name)}</span><span class="pill-status st-review">${c} miss</span></div>` : "";
+          }).join("")
+        : `<div class="small muted">No missed foods recorded yet.</div>`;
+
+      document.getElementById("admin-tbody").innerHTML = filtered.map(s => {
+        let ok = 0, miss = 0;
+        Object.values(s.attempts || {}).forEach(v => { ok += v.ok || 0; miss += v.miss || 0; });
+        const acc = (ok + miss) ? Math.round((ok / (ok + miss)) * 100) + "%" : "—";
+        return `<tr class="clickable-row" data-sd-id="${esc(s.id)}">
+          <td class="bold">${esc(s.avatar)} ${esc(s.nickname)}</td>
+          <td>${esc(s.grade)}th</td>
+          <td>${s.xp || 0}</td>
+          <td>${s.mastered || 0} / 203</td>
+          <td>${acc}</td>
+          <td class="tiny muted">${s.lastActive ? new Date(s.lastActive).toLocaleDateString() : "—"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function exportAdminCSV() {
+      const rows = [["Name", "Grade", "Honey Drops", "Mastered", "Last Active"]];
+      getAllStudentsList().forEach(s => rows.push([`"${(s.nickname || "").replace(/"/g, '""')}"`, s.grade, s.xp, s.mastered, s.lastActive]));
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "brochos_bee_students.csv";
+      a.click();
+    }
+
+    /* =====================================================================
+       13. WIRE EVENTS ON LOAD (100% NON-BLOCKING)
+       ===================================================================== */
+    function renderAvatarGrid(containerId, selected, onPick) {
+      document.getElementById(containerId).innerHTML = AVATARS.map(av =>
+        `<button type="button" class="avatar-btn ${av === selected ? "active" : ""}" data-av="${av}">${av}</button>`
+      ).join("");
+      document.querySelectorAll(`#${containerId} .avatar-btn`).forEach(b => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(`#${containerId} .avatar-btn`).forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          onPick(b.dataset.av);
+        });
+      });
+    }
+
+    function initApp() {
+      try {
+        loadState();
+        updateHeader();
+
+        // Main nav dock buttons
+        document.querySelectorAll(".dock-btn").forEach(btn => {
+          btn.addEventListener("click", () => showView(btn.dataset.view));
+        });
+        document.querySelectorAll("[data-go]").forEach(btn => {
+          btn.addEventListener("click", () => showView(btn.dataset.go));
+        });
+        document.querySelectorAll("[data-close]").forEach(btn => {
+          btn.addEventListener("click", () => closeModal(btn.dataset.close));
+        });
+
+        // Home quick buttons
+        document.getElementById("home-quick-quiz").addEventListener("click", () => {
+          document.getElementById("quiz-count").value = "10";
+          showView("quiz");
+          startQuiz();
+        });
+        document.getElementById("home-practice-missed").addEventListener("click", () => {
+          const missed = getMissedIds();
+          if (!missed.length) { showToast("No missed foods yet — great job!"); return; }
+          showView("quiz");
+          startQuiz(missed);
+        });
+        document.getElementById("home-go-hive").addEventListener("click", () => {
+          showView("games");
+          document.getElementById("subtab-hive").click();
+        });
+        document.getElementById("home-go-stage").addEventListener("click", () => {
+          showView("games");
+          document.getElementById("subtab-stage").click();
+        });
+        document.getElementById("home-go-tricky").addEventListener("click", () => {
+          showView("booklet");
+          document.getElementById("bk-tab-tricky").click();
+        });
+
+        // Flashcards
+        document.querySelectorAll("[data-fc-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-fc-filter]").forEach(x => x.classList.remove("active"));
+            btn.classList.add("active");
+            fcFilter = btn.dataset.fcFilter;
+            rebuildFcDeck(false);
+          });
+        });
+        document.getElementById("fc-brocho-filter").addEventListener("change", e => { fcBrocho = e.target.value; rebuildFcDeck(false); });
+        document.getElementById("fc-shuffle").addEventListener("click", () => { rebuildFcDeck(true); showToast("Deck shuffled!"); });
+        document.getElementById("fc-reset-filter").addEventListener("click", () => {
+          fcFilter = "all"; fcBrocho = "all";
+          document.getElementById("fc-brocho-filter").value = "all";
+          document.querySelectorAll("[data-fc-filter]").forEach(x => x.classList.toggle("active", x.dataset.fcFilter === "all"));
+          rebuildFcDeck(false);
+        });
+        document.getElementById("fc-card").addEventListener("click", () => document.getElementById("fc-card").classList.toggle("flipped"));
+        document.getElementById("fc-prev").addEventListener("click", () => { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
+        document.getElementById("fc-next").addEventListener("click", () => { fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard(); });
+        document.getElementById("fc-still-learning").addEventListener("click", () => {
+          if (!fcDeck.length) return;
+          state.mastery[fcDeck[fcIndex].id] = "learning";
+          awardXP(5, true);
+          fcIndex = (fcIndex + 1) % fcDeck.length;
+          renderFlashcard();
+        });
+        document.getElementById("fc-got-it").addEventListener("click", () => {
+          if (!fcDeck.length) return;
+          state.mastery[fcDeck[fcIndex].id] = "mastered";
+          awardXP(5, true);
+          playChime(true);
+          fcIndex = (fcIndex + 1) % fcDeck.length;
+          renderFlashcard();
+        });
+
+        // Quiz
+        document.getElementById("quiz-start-btn").addEventListener("click", () => startQuiz());
+        document.getElementById("quiz-next-btn").addEventListener("click", () => {
+          quizIdx++;
+          if (quizIdx >= quizQueue.length) finishQuiz();
+          else renderQuizQ();
+        });
+        document.getElementById("quiz-quit-btn").addEventListener("click", () => {
+          clearInterval(quizTimerInt);
+          document.getElementById("quiz-play").hidden = true;
+          document.getElementById("quiz-setup").hidden = false;
+        });
+        document.getElementById("quiz-play-again").addEventListener("click", () => {
+          document.getElementById("quiz-summary").hidden = true;
+          document.getElementById("quiz-setup").hidden = false;
+        });
+        document.getElementById("quiz-retry-missed").addEventListener("click", () => startQuiz([...quizMissed]));
+
+        // Games subtabs
+        document.getElementById("subtab-hive").addEventListener("click", () => {
+          document.getElementById("subtab-hive").classList.add("active");
+          document.getElementById("subtab-stage").classList.remove("active");
+          document.getElementById("game-hive").hidden = false;
+          document.getElementById("game-stage").hidden = true;
+          initHive();
+        });
+        document.getElementById("subtab-stage").addEventListener("click", () => {
+          document.getElementById("subtab-stage").classList.add("active");
+          document.getElementById("subtab-hive").classList.remove("active");
+          document.getElementById("game-stage").hidden = false;
+          document.getElementById("game-hive").hidden = true;
+          nextStageFood();
+        });
+        document.querySelectorAll(".hive-bin").forEach(bin => {
+          bin.addEventListener("click", () => handleHiveSort(bin.dataset.bin));
+          bin.addEventListener("dragover", e => { e.preventDefault(); bin.classList.add("drag-over"); });
+          bin.addEventListener("dragleave", () => bin.classList.remove("drag-over"));
+          bin.addEventListener("drop", e => {
+            e.preventDefault();
+            bin.classList.remove("drag-over");
+            handleHiveSort(bin.dataset.bin);
+          });
+        });
+        document.getElementById("hive-restart").addEventListener("click", initHive);
+
+        // Stage
+        document.getElementById("stage-sound-toggle").addEventListener("click", e => {
+          soundOn = !soundOn;
+          e.target.textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        });
+        document.getElementById("stage-read-btn").addEventListener("click", () => {
+          try {
+            if ("speechSynthesis" in window && stageFood) {
+              window.speechSynthesis.cancel();
+              window.speechSynthesis.speak(new SpeechSynthesisUtterance(stageFood.name));
+            } else showToast("Speech not supported on this browser.");
+          } catch (e) {}
+        });
+        document.getElementById("stage-hint-btn").addEventListener("click", () => {
+          if (!stageFood) return;
+          const h = document.getElementById("stage-hint");
+          h.textContent = `Booklet page ${stageFood.page}` + (stageFood.note ? ` · ${stageFood.note}` : "");
+          h.hidden = false;
+        });
+        document.getElementById("stage-reveal-btn").addEventListener("click", () => { if (stageFood) revealStage("Official Booklet Answer:"); });
+        document.getElementById("stage-next-btn").addEventListener("click", nextStageFood);
+
+        // Booklet
+        document.getElementById("bk-tab-all").addEventListener("click", () => {
+          document.getElementById("bk-tab-all").classList.add("active");
+          document.getElementById("bk-tab-tricky").classList.remove("active");
+          document.getElementById("bk-panel-all").hidden = false;
+          document.getElementById("bk-panel-tricky").hidden = true;
+        });
+        document.getElementById("bk-tab-tricky").addEventListener("click", () => {
+          document.getElementById("bk-tab-tricky").classList.add("active");
+          document.getElementById("bk-tab-all").classList.remove("active");
+          document.getElementById("bk-panel-tricky").hidden = false;
+          document.getElementById("bk-panel-all").hidden = true;
+          renderBooklet();
+        });
+        ["bk-search", "bk-brocho", "bk-page", "bk-status", "bk-sort"].forEach(id => {
+          document.getElementById(id).addEventListener("input", renderBooklet);
+          document.getElementById(id).addEventListener("change", renderBooklet);
+        });
+
+        // Leaderboard
+        document.querySelectorAll("[data-lb-grade]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-lb-grade]").forEach(x => x.classList.remove("active"));
+            btn.classList.add("active");
+            lbGradeFilter = btn.dataset.lbGrade;
+            renderLeaderboard();
+          });
+        });
+
+        // Profile modal
+        let profAvatar = state.avatar;
+        document.getElementById("btn-open-profile").addEventListener("click", () => {
+          document.getElementById("prof-name").value = state.nickname || "";
+          document.getElementById("prof-grade").value = state.grade || "6";
+          profAvatar = state.avatar || "🐝";
+          document.getElementById("prof-reset-confirm").hidden = true;
+          renderAvatarGrid("prof-avatars", profAvatar, av => { profAvatar = av; });
+          openModal("modal-profile");
+        });
+        document.getElementById("prof-save-btn").addEventListener("click", () => {
+          state.nickname = document.getElementById("prof-name").value.trim() || "Student";
+          state.grade = document.getElementById("prof-grade").value;
+          state.avatar = profAvatar;
+          saveState();
+          renderHome();
+          closeModal("modal-profile");
+          showToast("Profile saved!");
+        });
+        document.getElementById("prof-reset-btn").addEventListener("click", () => { document.getElementById("prof-reset-confirm").hidden = false; });
+        document.getElementById("prof-reset-cancel").addEventListener("click", () => { document.getElementById("prof-reset-confirm").hidden = true; });
+        document.getElementById("prof-reset-yes").addEventListener("click", () => {
+          state = createDefaultState();
+          saveState();
+          closeModal("modal-profile");
+          renderHome();
+          showToast("Progress reset.");
+        });
+
+        // First-time Welcome modal
+        let welAvatar = "🐝";
+        if (!state.nickname) {
+          renderAvatarGrid("wel-avatars", welAvatar, av => { welAvatar = av; });
+          openModal("modal-welcome");
+        }
+        document.getElementById("wel-save").addEventListener("click", () => {
+          state.nickname = document.getElementById("wel-name").value.trim() || "Student";
+          state.grade = document.getElementById("wel-grade").value;
+          state.avatar = welAvatar;
+          saveState();
+          closeModal("modal-welcome");
+          renderHome();
+          showToast(`Welcome, ${state.nickname}! 🍯`);
+        });
+
+        // Hidden Admin Triggers ONLY (5 taps on v2.2, Ctrl/Cmd+Shift+A, ?admin=1 or #admin)
+        document.getElementById("version-trigger").addEventListener("click", () => {
+          versionTaps++;
+          clearTimeout(versionTapTimer);
+          if (versionTaps >= 5) { versionTaps = 0; openAdminGate(); }
+          else versionTapTimer = setTimeout(() => { versionTaps = 0; }, 3000);
+        });
+        document.addEventListener("keydown", e => {
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+            e.preventDefault();
+            openAdminGate();
+          }
+          if (currentView === "flashcards" && e.target.tagName !== "INPUT") {
+            if (e.key === " " || e.key === "Enter") { e.preventDefault(); document.getElementById("fc-card").classList.toggle("flipped"); }
+            if (e.key === "ArrowRight") document.getElementById("fc-next").click();
+            if (e.key === "ArrowLeft") document.getElementById("fc-prev").click();
+          }
+          if (currentView === "games" && !document.getElementById("game-hive").hidden && e.target.tagName !== "INPUT") {
+            const map = { "1": "hamotzi", "2": "mezonos", "3": "haetz", "4": "haadama", "5": "shehakol", "6": "dual" };
+            if (map[e.key]) handleHiveSort(map[e.key]);
+          }
+        });
+        document.getElementById("admin-pw-eye").addEventListener("click", () => {
+          const inp = document.getElementById("admin-pw-input");
+          inp.type = inp.type === "password" ? "text" : "password";
+        });
+        document.getElementById("admin-pw-submit").addEventListener("click", verifyAdminPasscode);
+        document.getElementById("admin-pw-input").addEventListener("keydown", e => { if (e.key === "Enter") verifyAdminPasscode(); });
+        document.getElementById("admin-lock-exit").addEventListener("click", () => { adminUnlocked = false; showView("home"); });
+        document.getElementById("admin-export-csv").addEventListener("click", exportAdminCSV);
+        document.getElementById("admin-open-settings").addEventListener("click", () => {
+          document.getElementById("admin-new-pw").value = "";
+          document.getElementById("admin-settings-msg").hidden = true;
+          openModal("modal-admin-settings");
+        });
+        document.getElementById("admin-new-pw-eye").addEventListener("click", () => {
+          const inp = document.getElementById("admin-new-pw");
+          inp.type = inp.type === "password" ? "text" : "password";
+        });
+        document.getElementById("admin-save-pw").addEventListener("click", async () => {
+          const np = document.getElementById("admin-new-pw").value.trim();
+          const msg = document.getElementById("admin-settings-msg");
+          if (np.length < 4) { msg.textContent = "Please use at least 4 characters."; msg.style.color = "#B91C1C"; msg.hidden = false; return; }
+          const h = await computeSha256(np);
+          try { localStorage.setItem(ADMIN_HASH_KEY, h); } catch (e) {}
+          msg.textContent = "Passcode updated securely (SHA-256).";
+          msg.style.color = "#166534";
+          msg.hidden = false;
+        });
+        document.querySelectorAll("[data-ag]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-ag]").forEach(x => x.classList.remove("active"));
+            btn.classList.add("active");
+            adminGradeFilter = btn.dataset.ag;
+            renderAdmin();
+          });
+        });
+        document.getElementById("admin-search").addEventListener("input", renderAdmin);
+
+        // Initial Paint
+        renderHome();
+        initHive();
+        if (window.location.search.includes("admin=1") || window.location.hash === "#admin") {
+          openAdminGate();
+        }
+      } catch (err) {
+        console.error("Init error:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
