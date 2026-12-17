@@ -397,41 +397,77 @@
     }
     .launch-card:hover { border-color: var(--honey); }
 
-    /* 3D Flashcard */
-    .fc-scene {
-      perspective: 1000px;
+    /* Flashcard (Responsive CSS Grid stack — zero overlap, generous 32px gap to controls) */
+    .fc-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
+    }
+    .fc-scene {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto 32px auto;
     }
     .fc-card {
       position: relative;
+      display: grid;
+      grid-template-areas: "face";
       width: 100%;
-      min-height: 230px;
       transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(.25,.8,.25,1);
+      transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
       cursor: pointer;
     }
     .fc-card.flipped { transform: rotateY(180deg); }
     .fc-face {
-      position: absolute;
-      inset: 0;
+      grid-area: face;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      min-height: 240px;
       background-color: #FFFFFF;
       border: 2px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 22px;
+      padding: 36px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      box-sizing: border-box;
       box-shadow: var(--shadow);
     }
     .fc-back {
       transform: rotateY(180deg);
       background-color: #FFFDF5;
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto 18px auto;
+    }
+    .fc-controls button {
+      min-height: 44px;
+    }
+    .fc-status {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto 20px auto;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .fc-scene {
+        margin-bottom: 28px;
+      }
+      .fc-face {
+        padding: 28px 20px;
+        min-height: 220px;
+      }
     }
 
     /* Quiz Answer Grid */
@@ -729,7 +765,7 @@
       <div class="grid-2">
         <button type="button" class="launch-card" data-launch="flashcards">
           <span style="font-size:22px;">🃏</span>
-          <span class="bold">3D Flashcards</span>
+          <span class="bold">Flashcards</span>
           <span class="tiny muted">Flip, star &amp; master all 203 foods</span>
         </button>
         <button type="button" class="launch-card" data-launch="quiz-quick">
@@ -764,7 +800,7 @@
     <section id="view-flashcards" aria-label="Flashcards" hidden>
       <div class="card mb-12">
         <div class="between mb-8">
-          <h2 style="margin:0; font-size:20px;">3D Flashcards</h2>
+          <h2 style="margin:0; font-size:20px;">Flashcards</h2>
           <div class="row" style="gap:6px;">
             <button type="button" class="btn-sm btn-soft" id="fc-shuffle-btn">🔀 Shuffle</button>
             <button type="button" class="btn-sm" id="fc-speak-btn" title="Read aloud">🔊</button>
@@ -774,28 +810,30 @@
         <div class="pill-row" id="fc-filters"></div>
       </div>
 
-      <div class="fc-scene mb-12">
-        <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="Flashcard — tap to flip">
-          <div class="fc-face fc-front">
-            <div class="tiny bold muted mb-8" id="fc-counter">1 / 203</div>
-            <div style="font-size:24px; font-weight:800;" id="fc-food">Loading...</div>
-            <div class="tiny muted mt-12">Tap card (or press Space) to reveal brocho</div>
-          </div>
-          <div class="fc-face fc-back">
-            <div class="tiny bold muted mb-8" id="fc-back-food">Food</div>
-            <div id="fc-brocho-badge" class="mb-8"></div>
-            <div class="small muted" id="fc-note"></div>
+      <div class="fc-layout">
+        <div class="fc-scene">
+          <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="Flashcard — tap to flip">
+            <div class="fc-face fc-front">
+              <div class="tiny bold muted mb-8" id="fc-counter">1 / 203</div>
+              <div style="font-size:24px; font-weight:800;" id="fc-food">Loading...</div>
+              <div class="tiny muted mt-12">Tap card (or press Space) to reveal brocho</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="tiny bold muted mb-8" id="fc-back-food">Food</div>
+              <div id="fc-brocho-badge" class="mb-8"></div>
+              <div class="small muted" id="fc-note"></div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="row mb-12" style="justify-content:center;">
-        <button type="button" id="fc-prev-btn">← Prev</button>
-        <button type="button" class="btn-soft" id="fc-review-btn">Need Review</button>
-        <button type="button" class="btn-primary" id="fc-gotit-btn">Got It! ✓</button>
-        <button type="button" id="fc-next-btn">Next →</button>
+        <div class="fc-controls">
+          <button type="button" id="fc-prev-btn">← Prev</button>
+          <button type="button" class="btn-soft" id="fc-review-btn">Need Review</button>
+          <button type="button" class="btn-primary" id="fc-gotit-btn">Got It! ✓</button>
+          <button type="button" id="fc-next-btn">Next →</button>
+        </div>
+        <div class="fc-status tiny muted" id="fc-status-text">Status: Not yet practiced · Keys: Space flip, ← / → navigate</div>
       </div>
-      <div class="center tiny muted" id="fc-status-text">Status: Not yet practiced · Keys: Space flip, ← / → navigate</div>
     </section>
 
     <!-- ===== 3. QUIZ ARENA VIEW ===== -->
