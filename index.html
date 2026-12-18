@@ -6,41 +6,91 @@
   <meta name="color-scheme" content="light" />
   <title>בית רבקה — Brochos Bee</title>
   <style>
-    /* Fail-safe hiding enforced before anything else */
-    [hidden] { display: none !important; }
-
-    /* Explicit light color-scheme so iOS Dark Mode never turns text invisible or canvas black */
-    :root, html, body {
+    :root {
       color-scheme: light;
       --bg: #FFFBF0;
       --surface: #FFFFFF;
-      --surface-soft: #FFF6DC;
+      --surface-soft: #FFF5DC;
       --text: #2D1F0E;
-      --muted: #6B573D;
-      --border: #EED9A8;
-      --border-strong: #D9B468;
+      --muted: #6B5740;
+      --border: #E8D5A8;
+      --border-strong: #D9B86C;
       --honey: #E5A00D;
-      --honey-dark: #D97706;
-      --accent: #B45309;
+      --accent: #D97706;
       --accent-dark: #92400E;
       --ok: #15803D;
       --ok-bg: #DCFCE7;
       --danger: #B91C1C;
       --danger-bg: #FEE2E2;
-      --shadow: 0 4px 14px rgba(120, 75, 10, 0.08);
-      --radius: 16px;
+      --radius: 18px;
       --radius-sm: 12px;
+      --shadow: 0 4px 16px rgba(120, 75, 10, 0.08);
+      --header-h: 64px;
+      --dock-h: 68px;
 
-      /* Distinct color-coded Hebrew brocho badges */
-      --hamotzi-fg: #B45309; --hamotzi-bg: #FEF3C7; --hamotzi-bd: #F59E0B;
-      --mezonos-fg: #92400E; --mezonos-bg: #FDE68A; --mezonos-bd: #D97706;
-      --haetz-fg:   #065F46; --haetz-bg:   #D1FAE5; --haetz-bd:   #10B981;
-      --haadama-fg: #9A3412; --haadama-bg: #FFEDD5; --haadama-bd: #F97316;
-      --shehakol-fg:#1E40AF; --shehakol-bg:#DBEAFE; --shehakol-bd:#3B82F6;
-      --dual-fg:    #5B21B6; --dual-bg:    #EDE9FE; --dual-bd:    #8B5CF6;
+      /* Brocho category colors */
+      --hamotzi-fg: #92400E;  --hamotzi-bg: #FEF3C7;  --hamotzi-bd: #F59E0B;
+      --mezonos-fg: #9A3412;  --mezonos-bg: #FFEDD5;  --mezonos-bd: #FB923C;
+      --haetz-fg:   #166534;  --haetz-bg:   #DCFCE7;  --haetz-bd:   #4ADE80;
+      --haadama-fg: #0F766E;  --haadama-bg: #CCFBF1;  --haadama-bd: #2DD4BF;
+      --shehakol-fg:#1E40AF;  --shehakol-bg:#DBEAFE;  --shehakol-bd:#60A5FA;
+      --dual-fg:    #6B21A8;  --dual-bg:    #F3E8FF;  --dual-bd:    #C084FC;
+    }
 
-      --header-h: 78px;
-      --dock-h: 70px;
+    [hidden] { display: none !important; }
+
+    /* Study Booklet — Frozen search/filter, separate frozen Tricky Pairs card, scrollable foods table with frozen header row */
+    #view-booklet {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - var(--header-h) - var(--dock-h) - 24px);
+      min-height: 360px;
+      overflow: hidden;
+      gap: 10px;
+    }
+    .booklet-top {
+      flex: 0 0 auto;
+      margin-bottom: 0;
+    }
+    .booklet-tricky-container {
+      flex: 0 0 auto;
+      background-color: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .booklet-tricky-body {
+      margin-top: 8px;
+      max-height: 155px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 13px;
+      padding-right: 4px;
+    }
+    .foods-table-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background-color: #FFFFFF;
+      box-shadow: var(--shadow);
+      padding-bottom: 14px;
+    }
+    .foods-table-scroll table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .foods-table-scroll thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background-color: #FFF3D1;
+      border-bottom: 2px solid var(--border-strong);
+      box-shadow: 0 1px 0 var(--border-strong);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -106,13 +156,17 @@
     }
     .bsd-row {
       display: flex;
-      justify-content: flex-end;
-      direction: rtl;
+      justify-content: flex-start;
+      direction: ltr;
       font-size: 12px;
       font-weight: 800;
       color: var(--accent-dark);
       line-height: 1;
       margin-bottom: 4px;
+    }
+    .bsd-text {
+      direction: rtl;
+      unicode-bidi: isolate;
     }
     .header-main {
       display: flex;
@@ -668,29 +722,6 @@
     }
     .hive-bin.drag-over { transform: scale(1.04); border-style: solid; }
 
-    /* Study Booklet — Internally scrolling flex container */
-    #view-booklet {
-      display: flex;
-      flex-direction: column;
-      height: calc(100dvh - var(--header-h) - var(--dock-h) - 24px);
-      min-height: 360px;
-      overflow: hidden;
-    }
-    .booklet-top {
-      flex-shrink: 0;
-      margin-bottom: 10px;
-    }
-    .booklet-scroll-area {
-      flex: 1 1 auto;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      background-color: #FFFFFF;
-      box-shadow: var(--shadow);
-      padding-bottom: 14px;
-    }
-
     /* Tables */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -875,10 +906,9 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Header (Clean, top-right בס"ד, NO nav tabs) -->
+  <!-- Sticky Header (Clean, בס"ד above nickname/profile, NO nav tabs) -->
   <header class="top-header" id="top-header">
     <div class="header-inner">
-      <div class="bsd-row">בס"ד</div>
       <div class="header-main">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">🐝</div>
@@ -887,16 +917,19 @@
             <div class="brand-sub"><span class="he">אדמה לעליון</span> · Study Hive</div>
           </div>
         </div>
-        <div class="header-actions">
-          <div class="sync-badge" id="hdr-sync-badge" title="Sync status">
-            <span class="sync-dot" id="hdr-sync-dot"></span>
-            <span class="sync-text" id="hdr-sync-text">Local</span>
+        <div class="header-right-stack" style="display:flex; flex-direction:column; align-items:flex-end; margin-left:auto; direction:ltr;">
+          <span class="bsd" dir="rtl" lang="he" style="font-size:0.75rem; font-weight:700; line-height:1; margin-bottom:4px; color:#6b4f26;">בס"ד</span>
+          <div class="header-actions">
+            <div class="sync-badge" id="hdr-sync-badge" title="Sync status">
+              <span class="sync-dot" id="hdr-sync-dot"></span>
+              <span class="sync-text" id="hdr-sync-text">Local</span>
+            </div>
+            <div class="xp-pill" title="Honey Drops XP">🍯 <span id="hdr-xp">0</span></div>
+            <button type="button" class="profile-pill" id="btn-open-profile" aria-label="Open profile">
+              <span id="hdr-profile-icon">👤</span>
+              <span class="pill-text" id="hdr-profile-text">Guest</span>
+            </button>
           </div>
-          <div class="xp-pill" title="Honey Drops XP">🍯 <span id="hdr-xp">0</span></div>
-          <button type="button" class="profile-pill" id="btn-open-profile" aria-label="Open profile">
-            <span id="hdr-profile-icon">👤</span>
-            <span class="pill-text" id="hdr-profile-text">Guest</span>
-          </button>
         </div>
       </div>
     </div>
@@ -945,61 +978,46 @@
 
       <!-- Stats Row -->
       <div class="grid-3 mb-12" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-        <div class="card center" style="padding:12px 8px;">
-          <div style="font-size:20px; font-weight:800; color:var(--accent-dark);" id="stat-mastered">0 / 203</div>
-          <div class="tiny bold muted">MASTERED</div>
+        <div class="card center" style="padding:12px;">
+          <div class="bold" style="font-size:20px; color:var(--ok);" id="stat-mastered">0 / 203</div>
+          <div class="tiny muted">Mastered</div>
         </div>
-        <div class="card center" style="padding:12px 8px;">
-          <div style="font-size:20px; font-weight:800; color:#EA580C;" id="stat-streak">0</div>
-          <div class="tiny bold muted">DAY STREAK</div>
+        <div class="card center" style="padding:12px;">
+          <div class="bold" style="font-size:20px; color:var(--accent-dark);" id="stat-streak">0</div>
+          <div class="tiny muted">Day Streak</div>
         </div>
-        <div class="card center" style="padding:12px 8px;">
-          <div style="font-size:20px; font-weight:800; color:var(--ok);" id="stat-xp">0</div>
-          <div class="tiny bold muted">HONEY XP</div>
+        <div class="card center" style="padding:12px;">
+          <div class="bold" style="font-size:20px; color:var(--honey);" id="stat-xp">0</div>
+          <div class="tiny muted">Honey Drops</div>
         </div>
       </div>
 
-      <!-- Daily Focus / Smart Review -->
-      <div class="card mb-12 between">
+      <!-- Review Weak Spots Banner -->
+      <div class="card-soft between mb-12" style="border-color:var(--border-strong);">
         <div>
-          <div class="bold">Daily Focus · Smart Review</div>
-          <div class="small muted" id="home-review-text">0 foods waiting in your review pile.</div>
+          <div class="bold small">🎯 Review Weak Spots</div>
+          <div class="tiny muted" id="home-review-text">All caught up! Start a Quick 10 quiz or flip Flashcards.</div>
         </div>
         <button type="button" class="btn-primary btn-sm" id="home-review-btn">Review Now</button>
       </div>
 
-      <!-- Quick Launch Cards -->
-      <div class="bold mb-8">Quick Launch</div>
+      <!-- Quick Launch Grid -->
       <div class="grid-2">
         <button type="button" class="launch-card" data-nav="flashcards">
-          <span style="font-size:22px;">🃏</span>
-          <span class="bold">Flashcards</span>
-          <span class="tiny muted">Flip &amp; master all 203 foods</span>
+          <span class="bold">🃏 Flashcards</span>
+          <span class="tiny muted">Flip all 203 foods with big Hebrew answers</span>
         </button>
         <button type="button" class="launch-card" data-nav="quiz">
-          <span style="font-size:22px;">⚡</span>
-          <span class="bold">Quiz Arena</span>
-          <span class="tiny muted">Quick 10, Challenge 20 &amp; Drills</span>
+          <span class="bold">⚡ Quiz Arena</span>
+          <span class="tiny muted">Quick 10, Challenge 20, or Brocho Drills</span>
         </button>
         <button type="button" class="launch-card" data-nav="games-sort">
-          <span style="font-size:22px;">🧺</span>
-          <span class="bold">Sort the Hive</span>
-          <span class="tiny muted">Tap-to-sort or drag into brocho jars</span>
+          <span class="bold">🧺 Sort the Hive</span>
+          <span class="tiny muted">Tap or drag foods into their brocho jars</span>
         </button>
         <button type="button" class="launch-card" data-nav="games-stage">
-          <span style="font-size:22px;">🎤</span>
-          <span class="bold">Bee Stage Simulator</span>
-          <span class="tiny muted">Read-aloud stage practice</span>
-        </button>
-        <button type="button" class="launch-card" data-nav="booklet">
-          <span style="font-size:22px;">📖</span>
-          <span class="bold">Study Booklet</span>
-          <span class="tiny muted">Search all 203 foods + 2 refs</span>
-        </button>
-        <button type="button" class="launch-card" data-nav="leaderboard">
-          <span style="font-size:22px;">🏆</span>
-          <span class="bold">Ranks</span>
-          <span class="tiny muted">Live shared leaderboard</span>
+          <span class="bold">🎤 Bee Stage Simulator</span>
+          <span class="tiny muted">Practice official-style rounds with read-aloud</span>
         </button>
       </div>
     </section>
@@ -1181,7 +1199,7 @@
       </div>
     </section>
 
-    <!-- ===== 5. STUDY BOOKLET VIEW (Internally scrolling container) ===== -->
+    <!-- ===== 5. STUDY BOOKLET VIEW (Frozen search, separate frozen Tricky Pairs card, scrollable foods table with frozen header) ===== -->
     <section id="view-booklet" aria-label="Study Booklet" hidden>
       <div class="booklet-top card" style="padding:12px;">
         <div class="between mb-8">
@@ -1189,15 +1207,16 @@
           <span class="tiny bold muted" id="bk-count">203 foods + 2 refs</span>
         </div>
         <input type="search" id="bk-search" placeholder="Search food, brocho, or page..." class="mb-8" />
-        <div class="pill-row mb-8" id="bk-filters"></div>
+        <div class="pill-row" id="bk-filters"></div>
+      </div>
+
+      <!-- Separate Frozen Tricky Pairs & Special Rules Container -->
+      <div class="booklet-tricky-container">
         <button type="button" class="btn-sm btn-soft" id="tricky-toggle" style="width:100%; display:flex; justify-content:space-between; align-items:center;">
           <span>⚠️ Tricky Pairs &amp; Special Rules</span>
           <span id="tricky-chevron">▼</span>
         </button>
-      </div>
-
-      <div class="booklet-scroll-area" id="booklet-scroll-area">
-        <div id="tricky-body" class="card-soft" style="margin:10px; font-size:13px;" hidden>
+        <div id="tricky-body" class="booklet-tricky-body" hidden>
           <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:5px;">
             <li><strong>Goulash (beef stew) — 3 rules:</strong> larger pieces of meat &amp; potato = <span class="he">האדמה ושהכל</span>; small pieces, meat majority = <span class="he">שהכל</span>; small pieces, potato majority = <span class="he">האדמה</span>. (<em>Beef stew</em> &amp; <em>Casserole (beef stew)</em> cross-reference here.)</li>
             <li><strong>Latke — 3 rules:</strong> matzoh meal = <span class="he">מזונות</span>; grated potato = <span class="he">האדמה</span>; potato puree = <span class="he">שהכל</span>.</li>
@@ -1210,19 +1229,21 @@
             <li><strong>Hydroponically grown vegetables:</strong> grown without soil = <span class="he">שהכל</span>.</li>
           </ul>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Food</th>
-                <th>Brocho</th>
-                <th style="width:48px;">Pg</th>
-                <th style="width:36px;" class="center" title="Your status">●</th>
-              </tr>
-            </thead>
-            <tbody id="bk-tbody"></tbody>
-          </table>
-        </div>
+      </div>
+
+      <!-- Scrollable Foods Table Container with Frozen Top Header Row -->
+      <div class="foods-table-scroll" id="booklet-scroll-area">
+        <table>
+          <thead>
+            <tr>
+              <th>Food</th>
+              <th>Brocho</th>
+              <th style="width:48px;">Pg</th>
+              <th style="width:36px;" class="center" title="Your status">●</th>
+            </tr>
+          </thead>
+          <tbody id="bk-tbody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -1247,7 +1268,7 @@
               <tr>
                 <th style="width:52px;">Rank</th>
                 <th>Student</th>
-                <th>Title</th>
+                <th>Level</th>
                 <th>XP</th>
                 <th>Mastered</th>
                 <th>Streak</th>
@@ -1313,7 +1334,7 @@
 
     <!-- Subtle Footer with hidden 5-tap Admin trigger on v2.3 -->
     <footer class="site-footer" id="site-footer">
-      <span class="he">בית רבקה</span> · Brochos Bee Study Hive · <span id="version-tap">v2.3</span>
+      <span class="he">בית רבקה</span> · Brochos Bee Study Hive · Developer: Nechama Borisute · <span id="version-tap">v2.3</span>
     </footer>
   </main>
 
@@ -1837,14 +1858,13 @@
       ];
 
       var RANKS = [
-        { name: "Hatchling", min: 0, icon: "🥚" },
-        { name: "Forager", min: 50, icon: "🌼" },
+        { name: "Larva", min: 0, icon: "🥚" },
+        { name: "Hatchling", min: 50, icon: "🌼" },
         { name: "Worker Bee", min: 150, icon: "🐝" },
-        { name: "Pollen Pro", min: 300, icon: "🌸" },
-        { name: "Honey Hero", min: 500, icon: "🍯" },
-        { name: "Hive Captain", min: 800, icon: "🛡️" },
-        { name: "Royal Bee", min: 1200, icon: "👑" },
-        { name: "Grand Bee Master", min: 1800, icon: "🏆" }
+        { name: "Scout Bee", min: 300, icon: "🌸" },
+        { name: "Honey Maker", min: 500, icon: "🍯" },
+        { name: "Queen Bee", min: 900, icon: "👑" },
+        { name: "Grand Bee Master", min: 1500, icon: "🏆" }
       ];
 
       /* =====================================================================
@@ -2213,12 +2233,10 @@
             card.classList.remove("next-up");
             badge.hidden = true;
           } else {
-            var secs = Math.floor(diff / 1000);
-            var d = Math.floor(secs / 86400);
-            var h = Math.floor((secs % 86400) / 3600);
-            var m = Math.floor((secs % 3600) / 60);
-            var s = secs % 60;
-            el.textContent = d + "d " + h + "h " + m + "m " + s + "s";
+            var days = Math.floor(diff / 86400000);
+            if (days === 0) el.textContent = "Today!";
+            else if (days === 1) el.textContent = "Tomorrow!";
+            else el.textContent = days + " days";
             var isNext = (i === nextIdx);
             card.classList.toggle("next-up", isNext);
             badge.hidden = !isNext;
