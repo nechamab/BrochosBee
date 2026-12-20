@@ -2064,6 +2064,7 @@
         var entry = {
           student_key: key,
           nickname: state.nickname,
+          pin: state.pin || "",
           xp: state.xp || 0,
           rank: getRankInfo(state.xp || 0).cur.name,
           streak: state.streak || 0,
