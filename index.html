@@ -133,10 +133,66 @@
       color: #2D1F0E;
     }
 
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 38px;
+      min-height: 44px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2392400E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    select:hover {
+      border-color: var(--accent);
+      background-color: #FFFDF7;
+    }
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(229, 160, 13, 0.25);
+    }
+    .drill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .drill-row select {
+      flex: 1 1 200px;
+    }
+    @media (min-width: 768px) {
+      .drill-row {
+        flex-wrap: nowrap;
+      }
+      .drill-row select {
+        flex: 0 1 320px;
+        font-size: 15px;
+      }
+      .drill-row .btn-primary {
+        min-height: 44px;
+        padding: 10px 20px;
+        white-space: nowrap;
+      }
+    }
+
     .he {
       direction: rtl;
       unicode-bidi: isolate;
       font-weight: 700;
+      font-size: 1.08em;
+      line-height: 1;
+      vertical-align: baseline;
+    }
+    .brocho-badge .he,
+    .fc-answer-pill .he,
+    .fb-he-pill.he,
+    .ans-btn .he,
+    .hive-bin .he {
+      font-size: inherit;
     }
 
     /* Sticky Header with top-right בס"ד */
@@ -1041,7 +1097,7 @@
             <div class="fc-face fc-front">
               <div class="tiny bold muted mb-8" id="fc-counter">1 / 203</div>
               <div style="font-size:24px; font-weight:800;" id="fc-food">Loading...</div>
-              <div class="tiny muted mt-12">Tap card (or press Space) to reveal brocho</div>
+              <div class="tiny muted mt-12">Tap card (or press Space) to reveal <span class="he" dir="rtl" lang="he">ברכה</span></div>
             </div>
             <div class="fc-face fc-back">
               <div class="small bold muted" id="fc-back-food">Food</div>
@@ -1085,9 +1141,9 @@
           </button>
         </div>
         <div class="card-soft">
-          <div class="tiny bold muted mb-8">BROCHO DRILL</div>
-          <div class="row">
-            <select id="q-drill-select" style="flex:1; min-width:160px;">
+          <div class="tiny bold muted mb-8"><span class="he" dir="rtl" lang="he">ברכה</span> DRILL</div>
+          <div class="drill-row">
+            <select id="q-drill-select" aria-label="Choose a brocho to drill">
               <option value="המוציא">המוציא (Hamotzi)</option>
               <option value="מזונות">מזונות (Mezonos)</option>
               <option value="העץ">העץ (Ha'etz)</option>
@@ -1111,7 +1167,7 @@
         <div class="progress-bar mb-12"><div class="progress-fill" id="q-bar"></div></div>
 
         <div class="card-soft center mb-12" style="padding:20px 14px;">
-          <div class="tiny bold muted mb-8">WHAT IS THE BROCHO FOR:</div>
+          <div class="tiny bold muted mb-8">WHAT IS THE <span class="he" dir="rtl" lang="he">ברכה</span> FOR:</div>
           <div style="font-size:23px; font-weight:800;" id="q-food">Food</div>
           <div class="tiny muted mt-8" id="q-page"></div>
         </div>
@@ -1154,7 +1210,7 @@
           <h2 style="margin:0; font-size:19px;">Sort the Hive</h2>
           <div class="small bold" style="color:var(--accent-dark);" id="sort-stats">Score: 0 · Streak: 0</div>
         </div>
-        <p class="small muted" style="margin:0 0 12px;">Tap a food chip to select it, then tap its brocho jar (desktop: drag or press keys 1–6).</p>
+        <p class="small muted" style="margin:0 0 12px;">Tap a food chip to select it, then tap its <span class="he" dir="rtl" lang="he">ברכה</span> jar (desktop: drag or press keys 1–6).</p>
 
         <div class="hive-chips mb-16" id="sort-chips"></div>
         <div class="hive-bins mb-12" id="sort-bins"></div>
@@ -1206,7 +1262,7 @@
           <h2 style="margin:0; font-size:18px;">📖 Study Booklet</h2>
           <span class="tiny bold muted" id="bk-count">203 foods + 2 refs</span>
         </div>
-        <input type="search" id="bk-search" placeholder="Search food, brocho, or page..." class="mb-8" />
+        <input type="search" id="bk-search" placeholder="Search food, ברכה, or page..." class="mb-8" />
         <div class="pill-row" id="bk-filters"></div>
       </div>
 
@@ -1237,7 +1293,7 @@
           <thead>
             <tr>
               <th>Food</th>
-              <th>Brocho</th>
+              <th><span class="he" dir="rtl" lang="he">ברכה</span></th>
               <th style="width:48px;">Pg</th>
               <th style="width:36px;" class="center" title="Your status">●</th>
             </tr>
